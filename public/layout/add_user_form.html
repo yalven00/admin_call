@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="style.css">
+    <title>Формы авторизации</title>
+</head>
+<body class="margin-area">
+
+<form action="" class="form-user form-add-user-admin">
+    <div class="form-user__title">
+        <h2>Добавление сотрудника</h2>
+    </div>
+    <div class="form-user__base-input">
+
+            <div class="form-user__base-input__item">
+                <div class="text_online__bold">
+                    Фамилия <span class="required-star">*</span>
+                </div>
+                <div class="form-input-area">
+                <input type="text" name="lastName" class="inpt" placeholder="Иванов" required>
+                </div>
+                </div>
+
+            <div class="form-user__base-input__item">
+                <div class="text_online__bold">
+                    Имя <span class="required-star">*</span>
+                </div>
+                <div class="form-input-area">
+                <input type="text" name="firstName" class="inpt" placeholder="Иван" required>
+                </div>
+                </div>
+
+            <div class="form-user__base-input__item">
+                <div class="text_online__bold">
+                    Отчество <span class="required-star">*</span>
+                </div>
+                <div class="form-input-area">
+                <input type="text" name="secondName" class="inpt" placeholder="Иванович" required>
+                </div>
+                </div>
+
+            <div class="form-user__base-input__item">
+                <div class="text_online__bold">
+                    СНИЛС <span class="required-star">*</span>
+                </div>
+                <div class="form-input-area">
+                <input type="text" name="snils" class="inpt" placeholder="2345874424357" required>
+                </div>
+                </div>
+
+            <div class="form-user__base-input__item">
+                <div class="text_online__bold">
+                    Должность
+                </div>
+                <div class="form-input-area">
+                <input type="text" name="position" class="inpt" placeholder="Должность" required>
+                </div>
+                </div>
+
+            <div class="form-user__base-input__item">
+                <div class="text_online__bold">
+                    Отдел
+                </div>
+                <div class="form-input-area">
+                <input type="text" name="departments" class="inpt" placeholder="Выберите отдел" required>
+                </div>
+                </div>
+
+            <div class="form-user__base-input__item">
+                <div class="text_online__bold phone-info">
+                    Телефон <span class="required-star">*</span>
+
+                    <span class="info-label tooltipe-hover"><i class="icon-info"></i> <span class="tooltipe">Это основной номер телефона, с помощью которого будет происходить авторизация пользователя в системе</span></span>
+                </div>
+                <div class="form-input-area">
+                <input type="phone" name="departments" class="inpt" placeholder="+7 (900) 000 55 55" required>
+                </div>
+                </div>
+
+
+    </div>
+
+    <div class="form-user__base-input form-user__more-input">
+        <div class="form-user__base-input__item btn-active-menu">
+            <div class="add-contact">+ Добавить контакт</div>
+            <ul class="chat_cart__active_menu add-contact-list">
+                <li class="chat_cart__active_menu__item add-contact-list__item" data-type="phone">Телефон</li>
+                <li class="chat_cart__active_menu__item add-contact-list__item" data-type="email">E-mail</li>
+                <li class="chat_cart__active_menu__item add-contact-list__item" data-type="phone">Viber</li>
+                <li class="chat_cart__active_menu__item add-contact-list__item" data-type="text">Telegram</li>
+            </ul>
+        </div>
+    </div>
+    <div class="btn-row-form">
+        <button type="submit" class="btn btn__blue submit">Сохранить</button>
+        <button class="btn-border">Отмена</button>
+    </div>
+
+</form>
+
+<br>
+<form action="" class="form-user form-import">
+    <div class="form-user__title">
+        <h2>Импортировать список сотрудников из файла</h2>
+        <div class="close-btn btn__not-bg"><i class="icon-times"></i></div>
+    </div>
+    <div class="form-user__content">
+        <div class="import-description">Допустимые форматы файлов: xls, docx</div>
+
+        <div class="import-description">В файле обязательно должны присутствовать 4 типа данных (столбца): ФИО сотрудника, СНИЛС, Отдел, Должность.</div>
+
+        <div class="import-description"><a href="#" class="form-import__example-file">Пример файла</a> <a href="" class="form-import__load-file">Загрузить</a></div>
+        <button type="submit" class="btn btn__blue form-import__load-file">Загрузить файл</button>
+    </div>
+</form>
+<br>
+<form action="" class="form-user form-import form-import-status">
+
+    <div class="form-import__status form-import__status__load">
+        <i class="icon-spinner-alt"></i> Идёт загрузка
+    </div>
+
+    <div class="import-description">
+        Процесс займёт не больше одной минуты
+    </div>
+
+    <button class="btn-border">Отмена</button>
+
+</form>
+<br>
+<form action="" class="form-user form-import form-import-status">
+    <div class="close-btn btn__not-bg"><i class="icon-times"></i></div>
+
+    <div class="form-import__status form-import__status__done">
+        <i class="icon-check-circle"></i> Загрузка прошла успешно!
+    </div>
+
+    <div class="import-description">
+        В систему импортировано 1275 сотрудников
+    </div>
+</form>
+<br>
+<form action="" class="form-user form-import form-import-status">
+    <div class="close-btn btn__not-bg"><i class="icon-times"></i></div>
+
+    <div class="form-import__status form-import__status__error">
+        <i class="icon-check-circle"></i> Частичная ошибка загрузки
+    </div>
+
+    <div class="import-description">
+        В систему импортировано 140 из 156 сотрудников
+    </div>
+</form>
+<br>
+
+<form action="" class="form-modal-user form-block-user">
+    <div class="form-user__title">
+        <div class="text_online__bold">Удалить аккаунт?</div>
+    </div>
+    <div class="form-user__content">
+        <div class="form-text">Это действие нельзя отменить</div>
+    </div>
+    <div class="btn-row-form">
+        <button type="submit" class="btn btn__red submit">Удалить</button>
+        <button class="btn-border">Отмена</button>
+    </div>
+</form>
+<br>
+<form action="" class="form-modal-user form-block-user">
+    <div class="form-user__title">
+        <div class="text_online__bold">Заблокировать аккаунт?</div>
+    </div>
+    <div class="form-user__content">
+        <div class="form-text">Сотрудник не сможет авторизоваться и пользоваться системой</div>
+    </div>
+    <div class="btn-row-form">
+        <button type="submit" class="btn btn__red submit">Заблокировать</button>
+        <button class="btn-border">Отмена</button>
+    </div>
+</form>
+<script src="script.js"></script>
+</body>
+</html>

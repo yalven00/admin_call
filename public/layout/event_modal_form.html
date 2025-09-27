@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="style.css">
+    <title>Формы авторизации</title>
+</head>
+<body class="margin-area">
+
+<!-- обретка dialog для интерграции не нужна -->
+<div class="dialog">
+    <form action="" class="form-modal-user form-auto">
+        <div class="form-user__title">
+            <div class="text_online__bold">Это повторяющееся мероприятие</div>
+            <div class="close-btn btn__not-bg"><i class="icon-times"></i></div>
+        </div>
+        <div class="form-user__content content-min-padding">
+            <div class="form-text">Хотите удалить всю серию мероприятий или только это?</div>
+        </div>
+        <div class="btn-row-form">
+            <div class="btn-wrapper-form">
+                <button type="submit" class="btn btn__blue submit btn__blue-inline">Только это</button>
+                <button type="submit" class="btn btn__blue-border submit btn__blue-inline">Только это</button>
+            </div>
+            <button class="btn-border">Отменить</button>
+        </div>
+    </form>
+</div>
+<br>
+
+<div class="notification-block parent-hover">
+    <div class="notification-block__title">
+        <div class="notification-block__name"><i class="icon-bell"></i>Уведомление</div>
+        <div class="btn__not-bg childe-hover"><i class="icon-times"></i></div>
+    </div>
+    <div class="notification-block__body">
+        <div class="notification-block__body-info">
+            <div class="notification-block__body-text">
+                <i class="event-status icon-ellipse purple-icon"></i>
+                <div class="event-name">Статусное собрание</div>
+                <div class="event-time-plan">9:00 - 10:00</div>
+            </div>
+            <div class="notification-block__body-time">15 мин</div>
+        </div>
+    </div>
+</div>
+<br>
+<div class="notification-block notification-began parent-hover">
+    <div class="notification-block__title">
+        <div class="notification-block__name"><i class="icon-bell"></i>Уведомление</div>
+        <div class="btn__not-bg childe-hover"><i class="icon-times"></i></div>
+    </div>
+    <div class="notification-block__body parent-hover">
+        <div class="notification-block__body-info">
+            <div class="notification-block__body-text">
+                <i class="event-status icon-ellipse purple-icon"></i>
+                <div class="event-name">Статусное собрание началось</div>
+                <div class="event-time-plan">9:00 - 10:00</div>
+            </div>
+        </div>
+
+        <div class="notification-block__body-btn">
+            <div class="btn btn__green">Присоединиться</div>
+            <div class="btn btn-border tooltipe-hover childe-hover">
+                <i class="icon-window"></i>
+                <span class="tooltipe">Присоединиться в свернутом виде</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# Configuration file for Synapse.
+#
+# This is a YAML file: see [1] for a quick introduction. Note in particular
+# that *indentation is important*: all the elements of a list or dictionary
+# should have the same indentation.
+#
+# [1] https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html
+#
+# For more information on how to configure Synapse, including a complete accounting of
+# each option, go to docs/usage/configuration/config_documentation.md or
+# https://matrix-org.github.io/synapse/latest/usage/configuration/config_documentation.html
+server_name: "matrix.shvetsov.tech"
+pid_file: /data/homeserver.pid
+listeners:
+  - port: 8008
+    tls: false
+    type: http
+    x_forwarded: true
+    resources:
+      - names: [client, federation]
+        compress: false
+database:
+  name: psycopg2
+  args:
+    user: dls_user
+    password: userpassword2022
+    database: dls_db
+    host: host.docker.internal
+    port: 5532
+    cp_min: 5
+    cp_max: 10
+log_config: "/data/matrix.shvetsov.tech.log.config"
+media_store_path: /data/media_store
+registration_shared_secret: "vbP4A9GOR38pfd~Z0Tg^DsPEi^YqCiffO3VciCkEK1TYpktmf_"
+report_stats: true
+macaroon_secret_key: "jU_Iai-zA^PIGf.@DTm5Zx2zIbP#s6ibfFtt:.ptT:=4S:NG#*"
+form_secret: "tehodMolTL=4WIUt#l_a~6JWba-LyVl=u;aY=aA.ppggdKcTI3"
+signing_key_path: "/data/matrix.shvetsov.tech.signing.key"
+trusted_key_servers:
+  - server_name: "matrix.org"
+enable_registration: true
+enable_registration_without_verification: true
+enable_3pid_changes: true
+federation_client_minimum_tls_version: 1.3
+# vim:ft=yaml
+url_preview_enabled: true
+url_preview_ip_range_blacklist:
+  - '127.0.0.0/8'
+user_directory:
+  enabled: true
+  search_all_users: true
+
+
+# vim:ft=yaml

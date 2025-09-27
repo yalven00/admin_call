@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="style.css">
+    <title>tete-a-tete</title>
+</head>
+<body>
+    <div class="call-modal">
+        <div class="call-modal__top">
+            <div class="call-modal__top-button-list">
+                <button class="btn__not-bg tooltipe-hover"><i class="icon-square"></i><span class="tooltipe">Свернуть</span></button>
+                <button class="btn__not-bg open-all-window tooltipe-hover"><i class="icon-focus"></i> <span class="tooltipe">Развернуть на весь экран</span></button>
+            </div>
+        </div>
+        <div class="call-modal__content call-modal__content__tet">
+            <div class="call-modal__content__user-1">
+                <div class="call-modal__container-video">
+                    <video class="block-img" autoplay muted>
+                        <source src="img/file.mp4"  type="video/mp4">
+                    </video>
+    <!--                <img src="img/modal.jpeg" alt="user1" class="block-img">-->
+                    <div class="call-modal__content__user-name">Анастасия Павлова</div>
+                </div>
+            </div>
+        </div>
+        <div class="call-modal__content__user-2">
+            <video class="block-img" autoplay muted>
+                <source src="img/sample-5s.mp4"  type="video/mp4">
+            </video>
+<!--            <img src="img/modal1.jpeg" alt="user1" class="block-img">-->
+        </div>
+        <div class="call-modal__bottom">
+            <div class="call-modal__bottom-button-list">
+                <button class="btn__not-bg btn__action tooltipe-hover" data-tooltipe="Выключить трансляцию"><i class="icon-desktop"></i><span class="tooltipe">Транслировать экран</span></button>
+                <button class="btn__not-bg btn__action tooltipe-hover" data-tooltipe="Выключить звук"><i class="icon-video"></i><span class="tooltipe">Включить камеру</span></button>
+                <button class="btn__not-bg  btn__not-bg__active btn__action tooltipe-hover" data-tooltipe="Включить звук"><i class="icon-microphone"></i><span class="tooltipe">Выключить звук</span></button>
+                <button class="btn__not-bg call-close"><i class="icon-phone-times"></i></button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

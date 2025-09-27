@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+<!--    <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900" rel="stylesheet">-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.x/css/materialdesignicons.min.css" rel="stylesheet">-->
+    <link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Задачи</title>
+</head>
+<body>
+<div id="app">
+<v-app>
+<div class="container">
+    <div class="container-content history-sprint task-card-info">
+        <div class="content-all-area content-all-area__column ">
+            <div class="top-box">
+                <div class="tob-box__row">
+                    <div class="tob-box__name-user">
+                        <h2>История спринтов задачи “Сделать дизайн”</h2>
+
+                    </div>
+
+                    <div class="active-button-list">
+                        <div class="btn__not-bg"><i class="icon-times"></i></div>
+                    </div>
+                </div>
+            </div>
+            <div class="task-list-area task-list-area__row history-sprint-list task-list-area__sprint">
+                <div class="sprint-info-line" @click="tabHistory1 = !tabHistory1"  v-bind:class="{ active: tabHistory1 }">
+                    <div class="sprint-info-line-left">
+                        <div class="sprint-info-line__name ">
+                            <div class="info-line__name-sprint"><i class="icon-angle-down"></i>Sprint 12-2456 </div>
+                        </div>
+                        <div class="status_work__bg status_work status_type">
+                            в работе
+                        </div>
+
+                    </div>
+                    <div class="sprint-info-line-tool">
+
+                        <div class="data-block sprint-data"><i class="icon-calendar"></i>21.09 - 03.10</div>
+                        <div class="data-block sprint-long-time"><i class="icon-clock-eight"></i>2 недели</div>
+                        <div class="data-block sprint-target"><i class="icon-story-points"></i>16 \ 44</div>
+                        <div class="data-block sprint-task"><i class="icon-check-circle"></i>3 из 7
+                            <div class="block-load"></div>
+                        </div>
+                        <div class="active-user-task__img">
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item">+9</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="histori-tab-block" v-if="tabHistory1">
+                <div class="task-name-area" >
+                    <div class="task-name-area__scroll">
+                        <div class="task-name-area__item" data-numbertask="1">
+                            <i class="icon-file-check task-list__item-type"></i>
+                            <div class="task-item-name">
+                                <span class="task-item-name__text">Задача по документообороту</span>
+                            </div>
+                        </div>
+                        <div class="task-name-area__item" data-numbertask="2">
+                            <i class="icon-file-check task-list__item-type"></i>
+                            <div class="task-item-name">
+                                <span class="task-item-name__text">Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту</span>
+                            </div>
+                        </div>
+                        <div class="task-name-area__item" data-numbertask="3">
+                            <i class="icon-file-check task-list__item-type"></i>
+                            <div class="task-item-name">
+                                <span class="task-item-name__text">Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-tools-area">
+                    <div class="task-list__item tooltip-available" data-numbertask="1">
+                        <div class="task-list__item-name">
+                            <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                            <div class="priority-type">
+                                <div class="btn__not-bg " >
+                                    <i class="priority_critical icon-priority_critical"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="task-list__item-status">
+
+                            <div class="status_finish__bg status-label status_finish" >
+                                <i class="icon-stop-video"></i>завершена
+                            </div>
+
+                        </div>
+
+
+                        <div class="task-list__item-executor">
+                            <div class="active-user-task__img">
+                                <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                <div class="active-user-task__img-item tooltipe-hover" data-tooltip="add-user" data-type-tooltipe="bottom">+9</div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="edit-task-area">
+
+                            <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                <ul class="chat_cart__active_menu">
+                                    <li class="chat_cart__active_menu__item">Редактировать</li>
+                                    <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <span class="tooltipe tooltipe-air tooltipe-rename-task">Переименовать</span>
+                        <span class="tooltipe tooltipe-air tooltipe-add-subtask">Добавить подзадачу</span>
+                        <span class="tooltipe tooltipe-air tooltipe-change-priority">Изменить приоритет</span>
+                        <span class="tooltipe tooltipe-air tooltipe-change-status">Изменить статус</span>
+                        <span class="tooltipe tooltipe-air tooltipe-add-user">Добавить исполнителя</span>
+                        <span class="tooltipe tooltipe-air tooltipe-add-deadline">Добавить дедлайн</span>
+                    </div>
+                    <div class="task-list__item tooltip-available" data-numbertask="2">
+                        <div class="task-list__item-name">
+
+
+                            <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                            <div class="task-file"><i class="icon-paperclip"></i>1</div>
+
+                            <div class="priority-type ">
+                                <div class="btn__not-bg" >
+                                    <i class="priority_high icon-priority_high"></i>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="task-list__item-status">
+
+                            <div class="status_finish__bg status-label status_finish" >
+                                <i class="icon-stop-video"></i>завершена
+                            </div>
+
+                        </div>
+                        <div class="task-list__item-executor">
+                            <div class="active-user-task__img">
+                                <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+
+                            </div>
+                        </div>
+
+                        <div class="edit-task-area">
+
+                            <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                <ul class="chat_cart__active_menu">
+                                    <li class="chat_cart__active_menu__item">Редактировать</li>
+                                    <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <span class="tooltipe tooltipe-air tooltipe-rename-task">Переименовать</span>
+                        <span class="tooltipe tooltipe-air tooltipe-add-subtask">Добавить подзадачу</span>
+                        <span class="tooltipe tooltipe-air tooltipe-change-priority">Изменить приоритет</span>
+                        <span class="tooltipe tooltipe-air tooltipe-change-status">Изменить статус</span>
+                        <span class="tooltipe tooltipe-air tooltipe-add-user">Добавить исполнителя</span>
+                        <span class="tooltipe tooltipe-air tooltipe-add-deadline">Добавить дедлайн</span>
+                    </div>
+                    <div class="task-list__item tooltip-available" data-numbertask="3">
+                        <div class="task-list__item-name">
+
+                            <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                            <div class="task-file"><i class="icon-paperclip"></i>1</div>
+
+                            <div class="priority-type">
+                                <div class="btn__not-bg" >
+                                    <i class="priority_high icon-priority_high"></i>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="task-list__item-status">
+
+                            <div class="status_finish__bg status-label status_finish" >
+                                <i class="icon-stop-video"></i>завершена
+                            </div>
+
+                        </div>
+
+                        <div class="task-list__item-executor">
+                            <div class="active-user-task__img">
+                                <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                            </div>
+                        </div>
+
+
+                        <div class="edit-task-area">
+
+                            <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                <ul class="chat_cart__active_menu">
+                                    <li class="chat_cart__active_menu__item">Редактировать</li>
+                                    <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <span class="tooltipe tooltipe-air tooltipe-rename-task">Переименовать</span>
+                        <span class="tooltipe tooltipe-air tooltipe-add-subtask">Добавить подзадачу</span>
+                        <span class="tooltipe tooltipe-air tooltipe-change-priority">Изменить приоритет</span>
+                        <span class="tooltipe tooltipe-air tooltipe-change-status">Изменить статус</span>
+                        <span class="tooltipe tooltipe-air tooltipe-add-user">Добавить исполнителя</span>
+                        <span class="tooltipe tooltipe-air tooltipe-add-deadline">Добавить дедлайн</span>
+                    </div>
+                </div>
+                </div>
+
+                <div class="sprint-info-line" @click="tabHistory2 = !tabHistory2"  v-bind:class="{ active: tabHistory2 }">
+                    <div class="sprint-info-line-left">
+                        <div class="sprint-info-line__name ">
+                            <div class="info-line__name-sprint"><i class="icon-angle-down"></i>Sprint 12-2456 </div>
+                        </div>
+                        <div class="status_work__bg status_work status_type">
+                            в работе
+                        </div>
+
+                    </div>
+                    <div class="sprint-info-line-tool">
+
+                        <div class="data-block sprint-data"><i class="icon-calendar"></i>21.09 - 03.10</div>
+                        <div class="data-block sprint-long-time"><i class="icon-clock-eight"></i>2 недели</div>
+                        <div class="data-block sprint-target"><i class="icon-story-points"></i>16 \ 44</div>
+                        <div class="data-block sprint-task"><i class="icon-check-circle"></i>3 из 7
+                            <div class="block-load"></div>
+                        </div>
+                        <div class="active-user-task__img">
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item">+9</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="histori-tab-block" v-if="tabHistory2">
+                    <div class="task-name-area" >
+                        <div class="task-name-area__scroll">
+                            <div class="task-name-area__item" data-numbertask="1">
+                                <i class="icon-file-check task-list__item-type"></i>
+                                <div class="task-item-name">
+                                    <span class="task-item-name__text">Задача по документообороту</span>
+                                </div>
+                            </div>
+                            <div class="task-name-area__item" data-numbertask="2">
+                                <i class="icon-file-check task-list__item-type"></i>
+                                <div class="task-item-name">
+                                    <span class="task-item-name__text">Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту</span>
+                                </div>
+                            </div>
+                            <div class="task-name-area__item" data-numbertask="3">
+                                <i class="icon-file-check task-list__item-type"></i>
+                                <div class="task-item-name">
+                                    <span class="task-item-name__text">Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-tools-area">
+                        <div class="task-list__item tooltip-available" data-numbertask="1">
+                            <div class="task-list__item-name">
+                                <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                <div class="priority-type">
+                                    <div class="btn__not-bg " >
+                                        <i class="priority_critical icon-priority_critical"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="task-list__item-status">
+
+                                <div class="status_finish__bg status-label status_finish" >
+                                    <i class="icon-stop-video"></i>завершена
+                                </div>
+
+                            </div>
+
+
+                            <div class="task-list__item-executor">
+                                <div class="active-user-task__img">
+                                    <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                    <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                    <div class="active-user-task__img-item tooltipe-hover" data-tooltip="add-user" data-type-tooltipe="bottom">+9</div>
+                                </div>
+                            </div>
+
+
+
+
+                            <div class="edit-task-area">
+
+                                <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Редактировать</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <span class="tooltipe tooltipe-air tooltipe-rename-task">Переименовать</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-subtask">Добавить подзадачу</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-priority">Изменить приоритет</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-status">Изменить статус</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-user">Добавить исполнителя</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-deadline">Добавить дедлайн</span>
+                        </div>
+                        <div class="task-list__item tooltip-available" data-numbertask="2">
+                            <div class="task-list__item-name">
+
+
+                                <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                <div class="task-file"><i class="icon-paperclip"></i>1</div>
+
+                                <div class="priority-type ">
+                                    <div class="btn__not-bg" >
+                                        <i class="priority_high icon-priority_high"></i>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="task-list__item-status">
+
+                                <div class="status_finish__bg status-label status_finish" >
+                                    <i class="icon-stop-video"></i>завершена
+                                </div>
+
+                            </div>
+                            <div class="task-list__item-executor">
+                                <div class="active-user-task__img">
+                                    <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                </div>
+                            </div>
+
+                            <div class="edit-task-area">
+
+                                <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Редактировать</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <span class="tooltipe tooltipe-air tooltipe-rename-task">Переименовать</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-subtask">Добавить подзадачу</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-priority">Изменить приоритет</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-status">Изменить статус</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-user">Добавить исполнителя</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-deadline">Добавить дедлайн</span>
+                        </div>
+                        <div class="task-list__item tooltip-available" data-numbertask="3">
+                            <div class="task-list__item-name">
+
+                                <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                <div class="task-file"><i class="icon-paperclip"></i>1</div>
+
+                                <div class="priority-type">
+                                    <div class="btn__not-bg" >
+                                        <i class="priority_high icon-priority_high"></i>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="task-list__item-status">
+
+                                <div class="status_finish__bg status-label status_finish" >
+                                    <i class="icon-stop-video"></i>завершена
+                                </div>
+
+                            </div>
+
+                            <div class="task-list__item-executor">
+                                <div class="active-user-task__img">
+                                    <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                </div>
+                            </div>
+
+
+                            <div class="edit-task-area">
+
+                                <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Редактировать</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <span class="tooltipe tooltipe-air tooltipe-rename-task">Переименовать</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-subtask">Добавить подзадачу</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-priority">Изменить приоритет</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-status">Изменить статус</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-user">Добавить исполнителя</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-deadline">Добавить дедлайн</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="sprint-info-line" @click="tabHistory3 = !tabHistory3"  v-bind:class="{ active: tabHistory3 }">
+                    <div class="sprint-info-line-left">
+                        <div class="sprint-info-line__name ">
+                            <div class="info-line__name-sprint"><i class="icon-angle-down"></i>Sprint 12-2456 </div>
+                        </div>
+                        <div class="status_work__bg status_work status_type">
+                            в работе
+                        </div>
+
+                    </div>
+                    <div class="sprint-info-line-tool">
+
+                        <div class="data-block sprint-data"><i class="icon-calendar"></i>21.09 - 03.10</div>
+                        <div class="data-block sprint-long-time"><i class="icon-clock-eight"></i>2 недели</div>
+                        <div class="data-block sprint-target"><i class="icon-story-points"></i>16 \ 44</div>
+                        <div class="data-block sprint-task"><i class="icon-check-circle"></i>3 из 7
+                            <div class="block-load"></div>
+                        </div>
+                        <div class="active-user-task__img">
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item">+9</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="histori-tab-block" v-if="tabHistory3">
+                    <div class="task-name-area" >
+                        <div class="task-name-area__scroll">
+                            <div class="task-name-area__item" data-numbertask="1">
+                                <i class="icon-file-check task-list__item-type"></i>
+                                <div class="task-item-name">
+                                    <span class="task-item-name__text">Задача по документообороту</span>
+                                </div>
+                            </div>
+                            <div class="task-name-area__item" data-numbertask="2">
+                                <i class="icon-file-check task-list__item-type"></i>
+                                <div class="task-item-name">
+                                    <span class="task-item-name__text">Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту</span>
+                                </div>
+                            </div>
+                            <div class="task-name-area__item" data-numbertask="3">
+                                <i class="icon-file-check task-list__item-type"></i>
+                                <div class="task-item-name">
+                                    <span class="task-item-name__text">Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту Задача по документообороту</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="task-tools-area">
+                        <div class="task-list__item tooltip-available" data-numbertask="1">
+                            <div class="task-list__item-name">
+                                <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                <div class="priority-type">
+                                    <div class="btn__not-bg " >
+                                        <i class="priority_critical icon-priority_critical"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="task-list__item-status">
+
+                                <div class="status_finish__bg status-label status_finish" >
+                                    <i class="icon-stop-video"></i>завершена
+                                </div>
+
+                            </div>
+
+
+                            <div class="task-list__item-executor">
+                                <div class="active-user-task__img">
+                                    <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                    <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                </div>
+                            </div>
+
+
+
+
+                            <div class="edit-task-area">
+
+                                <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Редактировать</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <span class="tooltipe tooltipe-air tooltipe-rename-task">Переименовать</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-subtask">Добавить подзадачу</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-priority">Изменить приоритет</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-status">Изменить статус</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-user">Добавить исполнителя</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-deadline">Добавить дедлайн</span>
+                        </div>
+                        <div class="task-list__item tooltip-available" data-numbertask="2">
+                            <div class="task-list__item-name">
+
+
+                                <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                <div class="task-file"><i class="icon-paperclip"></i>1</div>
+
+                                <div class="priority-type ">
+                                    <div class="btn__not-bg" >
+                                        <i class="priority_high icon-priority_high"></i>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="task-list__item-status">
+
+                                <div class="status_finish__bg status-label status_finish" >
+                                    <i class="icon-stop-video"></i>завершена
+                                </div>
+
+                            </div>
+                            <div class="task-list__item-executor">
+                                <div class="active-user-task__img">
+                                    <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                </div>
+                            </div>
+
+                            <div class="edit-task-area">
+
+                                <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Редактировать</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <span class="tooltipe tooltipe-air tooltipe-rename-task">Переименовать</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-subtask">Добавить подзадачу</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-priority">Изменить приоритет</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-status">Изменить статус</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-user">Добавить исполнителя</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-deadline">Добавить дедлайн</span>
+                        </div>
+                        <div class="task-list__item tooltip-available" data-numbertask="3">
+                            <div class="task-list__item-name">
+
+                                <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                <div class="task-file"><i class="icon-paperclip"></i>1</div>
+
+                                <div class="priority-type">
+                                    <div class="btn__not-bg" >
+                                        <i class="priority_high icon-priority_high"></i>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="task-list__item-status">
+
+                                <div class="status_finish__bg status-label status_finish" >
+                                    <i class="icon-stop-video"></i>завершена
+                                </div>
+
+                            </div>
+
+                            <div class="task-list__item-executor">
+                                <div class="active-user-task__img">
+                                    <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                </div>
+                            </div>
+
+
+                            <div class="edit-task-area">
+
+                                <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Редактировать</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <span class="tooltipe tooltipe-air tooltipe-rename-task">Переименовать</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-subtask">Добавить подзадачу</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-priority">Изменить приоритет</span>
+                            <span class="tooltipe tooltipe-air tooltipe-change-status">Изменить статус</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-user">Добавить исполнителя</span>
+                            <span class="tooltipe tooltipe-air tooltipe-add-deadline">Добавить дедлайн</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+</v-app>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.x/dist/vue.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.8.4/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Vue.Draggable/2.20.0/vuedraggable.umd.min.js"></script>
+<script src="script.js"></script>
+<script src="vue-script.js"></script>
+</body>
+
+</html>

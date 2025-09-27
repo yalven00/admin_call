@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Календарь</title>
+</head>
+<body>
+<div id="app">
+    <v-app>
+<div class="container">
+    <div class="menu">
+        <div class="menu__top-block">
+            <a href="#" class="top-box__menu logo-area">
+                <img src="img/logo.svg" alt="logo">
+            </a>
+
+            <div class="admin-btn-block">
+                <button class="btn btn__nemu tooltipe-hover"><i class="icon-user-square"></i><span class="tooltipe">Сотрудники</span>
+                </button>
+            </div>
+
+            <button class="btn btn__nemu btn__nemu__active"><i class="icon-calendar"></i></button>
+            <button class="btn btn__nemu"><i class="icon-comment-alt-lines"></i></button>
+            <button class="btn btn__nemu tooltipe-hover"><i class="icon-setting"></i> <span
+                    class="tooltipe">Настройки</span></button>
+        </div>
+        <div class="menu__bottom-block">
+            <button class="btn btn__nemu"><i class="icon-signout"></i></button>
+        </div>
+    </div>
+
+    <div class="container-content calendar-panel">
+        <div class="content-all-area content-all-area__column ">
+            <div class="top-box">
+                <div class="tob-box__row">
+                    <div class="tob-box__name-user">
+                        <h2>Календарь</h2>
+                        <div class="top-info-group-button">
+                            <button class="btn-round"><i class="icon-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--<div class="calendar-area" v-bind:class="{'calendar-area__small': addCalendarEvent, 'calendar-area__small': showWorkListDay}">-->
+            <div class="calendar-area" v-bind:class="[(addCalendarEvent || showWorkListDay || type == 'day') ? 'calendar-area__small' : '']">
+
+                <template>
+                    <v-row class="fill-height">
+                        <v-col>
+                            <v-sheet height="76">
+                                <v-toolbar
+                                        flat
+                                >
+                                    <div class="toolbar__left">
+                                        <v-btn
+                                                fab
+                                                text
+                                                small
+                                                color="grey darken-2"
+                                                @click="prev"
+                                                class="btn__not-bg"
+                                        >
+                                            <v-icon small>
+                                                icon-angle-right angle-left
+                                            </v-icon>
+                                        </v-btn>
+                                        <v-btn
+                                                fab
+                                                text
+                                                small
+                                                color="grey darken-2"
+                                                @click="next"
+                                                class="btn__not-bg"
+                                        >
+                                            <v-icon small>
+                                                icon-angle-right
+                                            </v-icon>
+                                        </v-btn>
+
+                                        <v-menu
+                                                ref="menu1"
+                                                v-model="menu1"
+                                                :close-on-content-click="false"
+                                                transition="scale-transition"
+                                                offset-y
+                                                max-width="280px"
+                                                min-width="auto"
+                                                class="date-title__area"
+                                        >
+                                            <template v-slot:activator="{ on, attrs }" v-if="$refs.calendar">
+                                                <div
+                                                        v-bind="attrs"
+                                                        v-on="on"
+                                                        class="date-title"
+                                                        v-bind:class="{'active': menu1}"
+                                                >
+                                                    {{ $refs.calendar.days[0].day }}
+                                                    {{ $refs.calendar.title }} <i class="icon-ellipse"></i> Среда<i class="icon-angle-down"></i>
+                                                </div>
+                                            </template>
+                                            <v-date-picker
+                                                    v-model="date"
+                                                    no-title
+
+                                                    @input="menu1 = false"
+                                                    locale = "ru"
+                                                    class="month-date-picker"
+                                                    prev-icon="icon-angle-right angle-left"
+                                                    next-icon="icon-angle-right"
+                                            ></v-date-picker>
+                                        </v-menu>
+                                    </div>
+
+                                        <v-list class="btn-detail-row btn-detail-row__3">
+                                            <v-list-item @click="type = 'day'" class="btn-detail-row-item btn-detail" v-bind:class="[(type == 'day') ? 'btn-detail-row-item__active' : '']">
+                                                <v-list-item-title>День</v-list-item-title>
+                                            </v-list-item>
+                                            <v-list-item @click="type = 'week'"  class="btn-detail-row-item btn-detail" v-bind:class="[(type == 'week') ? 'btn-detail-row-item__active' : '']">
+                                                <v-list-item-title>Неделя</v-list-item-title>
+                                            </v-list-item>
+                                            <v-list-item @click="type = 'month'"  class="btn-detail-row-item btn-detail" v-bind:class="[(type == 'month') ? 'btn-detail-row-item__active' : '']">
+                                                <v-list-item-title>Месяц</v-list-item-title>
+                                            </v-list-item>
+                                        </v-list>
+<!--                                    </v-menu>-->
+                                </v-toolbar>
+                            </v-sheet>
+                            <v-sheet height="700">
+                                <v-calendar
+                                        ref="calendar"
+                                        v-model="focus"
+                                        color="primary"
+                                        :events="events"
+                                        :event-color="getEventColor"
+                                        :type="type"
+                                        :interval-height="58"
+                                        :show-month-on-first="false"
+
+                                        :short-intervals="false"
+
+                                        :weekdays="[1, 2, 3, 4, 5, 6, 0]"
+
+                                        @click:more="viewDay"
+                                        @click:date="viewDay"
+                                        @click:day="viewDayWork"
+                                        @change="updateRange"
+                                        locale="ru"
+                                        :class="['calendar-custom', type]"
+                                        :event-height="16"
+                                        :event-margin-bottom="2"
+                                        :event-more-text="'<div class=count-event><i class=icon-calendar></i> +{0}</div> <div class=count-event><i class=icon-flash></i> +{0}</div>'"
+                                >
+                                    <template v-slot:event="{ event }">
+                                            <div class="event-item" :class="{'big_event': event.big,  'small_event': !event.big, 'event_exposed': event.exposed}">
+                                                <div class="event-item__info">
+                                                    <v-checkbox v-if="event.checkbox"
+                                                            :on-icon="'icon-active-yes'"
+                                                            :off-icon="'icon-checkbox'"
+                                                            hide-details
+                                                    >
+                                                        <template v-slot:label>
+                                                            <div class="event-item__name">{{ event.name }}</div>
+                                                        </template>
+                                                    </v-checkbox>
+                                                    <div class="event-item__name" v-if="!event.checkbox">{{ event.name }}</div>
+                                                    <div class="event-item__time">
+                                                        <div class="icon-repeat" v-if="!event.checkbox"><i class="icon-sync"></i></div>
+                                                        <div class="event-item__time-info ">10:00 - 10:30 {{ event.key }}</div>
+                                                    </div>
+                                                    <div class="call-task" v-if="event.big && event.color !== 'white'"><i aria-hidden="true" class="icon-phone"></i> <span class="call-task__time">00:12</span> <div class="info-group__count"><i class="icon-users-alt"></i>3
+                                                    </div></div>
+                                                </div>
+                                            </div>
+<!--                                        {{ event.moreInformation }}-->
+                                    </template>
+
+                                    <template v-slot:day="{ day }">
+                                        <div class="calendar-btn-row">
+                                            <button class="calendar__add-work btn__not-bg-blue"><i class="icon-calendar" v-on:click.stop="viewAddWork"></i></button>
+                                            <button class="calendar__add-event btn__not-bg-blue" v-on:click.stop="viewAddWork"><i class="icon-flash"></i></button>
+                                        </div>
+                                    </template>
+
+                                    <template v-slot:interval="{ day }">
+                                        <div class="calendar-btn-row">
+                                            <button class="calendar__add-work btn__not-bg-blue"><i class="icon-calendar" v-on:click.stop="viewAddWork"></i></button>
+                                            <button class="calendar__add-event btn__not-bg-blue" v-on:click.stop="viewAddWork"><i class="icon-flash"></i></button>
+                                        </div>
+                                    </template>
+
+                                    <template v-slot:day-body="{ date, week }">
+                                        <div
+                                                class="v-current-time"
+                                                :class="{ first: date === week[0].date }"
+                                                :style="{ top: nowY }"
+                                        ></div>
+                                    </template>
+
+                                </v-calendar>
+                                <v-menu
+                                        v-model="selectedOpen"
+                                        :close-on-content-click="false"
+                                        :activator="selectedElement"
+                                        offset-x
+                                >
+                                    <v-card
+                                            color="grey lighten-4"
+                                            min-width="350px"
+                                            flat
+                                    >
+                                        <v-toolbar
+                                                :color="selectedEvent.color"
+                                                dark
+                                        >
+                                            <v-btn icon>
+                                                <v-icon>mdi-pencil</v-icon>
+                                            </v-btn>
+                                            <v-toolbar-title v-html="selectedEvent.name"></v-toolbar-title>
+                                            <v-spacer></v-spacer>
+                                            <v-btn icon>
+                                                <v-icon>mdi-heart</v-icon>
+                                            </v-btn>
+                                            <v-btn icon>
+                                                <v-icon>mdi-dots-vertical</v-icon>
+                                            </v-btn>
+                                        </v-toolbar>
+                                        <v-card-text>
+                                            <span v-html="selectedEvent.details"></span>
+                                        </v-card-text>
+                                        <v-card-actions>
+                                            <v-btn
+                                                    text
+                                                    color="secondary"
+                                                    @click="selectedOpen = false"
+                                            >
+                                                Cancel
+                                            </v-btn>
+                                        </v-card-actions>
+                                    </v-card>
+                                </v-menu>
+                            </v-sheet>
+                        </v-col>
+                    </v-row>
+                </template>
+
+            </div>
+
+        </div>
+
+
+        <div class="content-info " v-bind:class="[((type == 'day' || addCalendarEvent) && !showWorkListDay) ? 'show-info' : '']">
+                <div class="top-box">
+                    <h2>Дела</h2>
+                    <v-switch
+                            v-model="switch2"
+                            inset
+                            label="Скрыть завершенные"
+                            class="switcher-component"
+                            hide-details
+                    ></v-switch>
+                </div>
+
+                <div class="btn-detail-row">
+                    <div class="btn-detail-row-item btn-detail" @click="workTab1 = !workTab1, workTab2 = !workTab2" v-bind:class="{ 'btn-detail-row-item__active': workTab1 }">Бессрочные</div>
+                    <div class="btn-detail-row-item btn-comment" @click="workTab1 = !workTab1, workTab2 = !workTab2" v-bind:class="{ 'btn-detail-row-item__active': workTab2 }">На день</div>
+                </div>
+
+                <div class="perpetual-work" v-if="workTab1">
+                    <div class="add-work"><i class="icon-plus"></i>Добавить дело</div>
+
+                    <div class="checkbox-list checkbox-list-tools">
+                        <v-checkbox
+                                :on-icon="'icon-active-yes'"
+                                :off-icon="'icon-checkbox'"
+                                hide-details
+                                class="work-late"
+                        >
+                            <template v-slot:label :class="label-checkbox-tool">
+                                        <span class="name-checkbox">
+                                                <span class="name-checkbox_date">28 сен, 9:30 - 10:00</span>
+                                                <span class="name-checkbox_text">Отправить письмо Александру</span>
+                                         </span>
+                                <span class="tools-checkbox">
+                                            <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                            <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                            <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                                        </span>
+                            </template>
+                        </v-checkbox>
+
+                        <v-checkbox
+                                :on-icon="'icon-active-yes'"
+                                :off-icon="'icon-checkbox'"
+                                hide-details
+                                class="work-late"
+                        >
+                            <template v-slot:label :class="label-checkbox-tool">
+                                        <span class="name-checkbox">
+                                            <span class="name-checkbox_text"> Напомнить Олесе о подарке</span>
+                                        </span>
+                                <span class="tools-checkbox">
+                                        <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                        <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                        <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                                    </span>
+                            </template>
+                        </v-checkbox>
+
+                        <v-checkbox
+                                :on-icon="'icon-active-yes'"
+                                :off-icon="'icon-checkbox'"
+                                hide-details
+                                class="work-late"
+                        >
+                            <template v-slot:label :class="label-checkbox-tool">
+                                <span class="name-checkbox">
+                                    <span class="name-checkbox_text">Открывать офис</span>
+                                </span>
+                                <span class="tools-checkbox">
+                                    <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                    <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                    <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                                </span>
+                            </template>
+                        </v-checkbox>
+
+                        <v-checkbox
+                                :on-icon="'icon-active-yes'"
+                                :off-icon="'icon-checkbox'"
+                                hide-details
+                        >
+                            <template v-slot:label :class="label-checkbox-tool">
+                                 <span class="name-checkbox">
+                                    <span class="name-checkbox_text">Подписать акты сверки</span>
+                                </span>
+
+                                <span class="tools-checkbox">
+                                    <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                    <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                    <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                                </span>
+                            </template>
+                        </v-checkbox>
+
+                        <v-checkbox
+                                :on-icon="'icon-active-yes'"
+                                :off-icon="'icon-checkbox'"
+                                hide-details
+                        >
+                            <template v-slot:label :class="label-checkbox-tool">
+                                 <span class="name-checkbox">
+                                    <span class="name-checkbox_text">Подписать акты сверки</span>
+                                </span>
+
+                                <span class="tools-checkbox">
+                                    <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                    <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                    <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                                </span>
+
+                                <span class="drop-event-icon"><i class="icon-ellipsis-2"></i></span>
+                            </template>
+                        </v-checkbox>
+                    </div>
+                </div>
+
+                <div class="perpetual-work" v-if="workTab2">
+
+                    <div class="add-work"><i class="icon-plus"></i>Добавить дело</div>
+                    <div class="checkbox-list checkbox-list-tools">
+                        <v-checkbox
+                                :on-icon="'icon-active-yes'"
+                                :off-icon="'icon-checkbox'"
+                                hide-details
+                        >
+                            <template v-slot:label :class="label-checkbox-tool">
+                                <span class="name-checkbox">
+                                    <span class="name-checkbox_text">Открывать офис</span>
+                                </span>
+                                <span class="tools-checkbox">
+                                    <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                    <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                    <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                                </span>
+                            </template>
+                        </v-checkbox>
+
+                        <v-checkbox
+                                :on-icon="'icon-active-yes'"
+                                :off-icon="'icon-checkbox'"
+                                hide-details
+                        >
+                            <template v-slot:label :class="label-checkbox-tool">
+                                 <span class="name-checkbox">
+                                    <span class="name-checkbox_text">Подписать акты сверки</span>
+                                </span>
+
+                                <span class="tools-checkbox">
+                                    <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                    <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                    <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                                </span>
+                            </template>
+                        </v-checkbox>
+                    </div>
+                </div>
+            </div>
+        <div class="content-info " v-bind:class="{'show-info': showWorkListDay}">
+            <div class="top-box">
+                <div class="close-btn btn__not-bg"><i class="icon-times"></i></div>
+                <h3>21 октября 2022 года</h3>
+                <div class="top-info-group-button"><button class="btn-round"><i class="icon-plus"></i></button></div>
+            </div>
+
+            <div class="perpetual-work" v-if="workTab1">
+
+                <div class="checkbox-list checkbox-list-tools">
+                    <v-checkbox
+                            :on-icon="'icon-active-yes'"
+                            :off-icon="'icon-checkbox'"
+                            hide-details
+                            class="work-late"
+                    >
+                        <template v-slot:label :class="label-checkbox-tool">
+                            <span class="name-checkbox">
+                                    <span class="name-checkbox_date">28 сен, 9:30 - 10:00</span>
+                                    <span class="name-checkbox_text">Отправить письмо Александру</span>
+                            </span>
+                            <span class="tools-checkbox">
+                                <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                            </span>
+                        </template>
+                    </v-checkbox>
+
+                    <v-checkbox
+                            :on-icon="'icon-active-yes'"
+                            :off-icon="'icon-checkbox'"
+                            hide-details
+                            class="work-late"
+                    >
+                        <template v-slot:label :class="label-checkbox-tool">
+                            <span class="name-checkbox">
+                                <span class="name-checkbox_text"> Напомнить Олесе о подарке</span>
+                            </span>
+                            <span class="tools-checkbox">
+                                <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                            </span>
+                        </template>
+                    </v-checkbox>
+
+                    <v-checkbox
+                            :on-icon="'icon-active-yes'"
+                            :off-icon="'icon-checkbox'"
+                            hide-details
+                            class="work-late"
+                    >
+                        <template v-slot:label :class="label-checkbox-tool">
+                            <span class="name-checkbox">
+                                <span class="name-checkbox_text">Открывать офис</span>
+                            </span>
+                            <span class="tools-checkbox">
+                                <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                            </span>
+                        </template>
+                    </v-checkbox>
+
+                    <v-checkbox
+                            :on-icon="'icon-active-yes'"
+                            :off-icon="'icon-checkbox'"
+                            hide-details
+                    >
+                        <template v-slot:label :class="label-checkbox-tool">
+                             <span class="name-checkbox">
+                                <span class="name-checkbox_text">Подписать акты сверки</span>
+                            </span>
+
+                            <span class="tools-checkbox">
+                                <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                            </span>
+                        </template>
+                    </v-checkbox>
+
+                    <v-checkbox
+                            :on-icon="'icon-active-yes'"
+                            :off-icon="'icon-checkbox'"
+                            hide-details
+                    >
+                        <template v-slot:label :class="label-checkbox-tool">
+                             <span class="name-checkbox">
+                                <span class="name-checkbox_text">Подписать акты сверки</span>
+                            </span>
+
+                            <span class="tools-checkbox">
+                                <span class="btn__not-bg"><i class="icon-ellipsis-v"></i></span>
+                                <span class="btn__not-bg"><i class="icon-pen"></i></span>
+                                <span class="btn__not-bg del-checbox"><i class="icon-trash-alt"></i></span>
+                            </span>
+
+                            <span class="drop-event-icon"><i class="icon-ellipsis-2"></i></span>
+                        </template>
+                    </v-checkbox>
+                </div>
+            </div>
+
+            <div class="calendar-events-list">
+                <div class="list-events-item childe-hover">
+
+                    <div class="event-name-area">
+                        <i class="event-status icon-ellipse tiffany-icon"></i>
+                        <div class="event-name">Обсуждение комиссии</div>
+                    </div>
+                    <div class="event-time-area">
+                        <div class="event-date">21 окт</div>
+                        <div class="event-time">9:00 - 9:30</div>
+                    </div>
+                    <div data-tooltip="location" data-type-tooltipe="bottom" class="event-point tooltipe-hover"><i
+                            class="icon-location"></i>
+                        <div class="event-point-name">ТЦ Октябрь, 3 этаж, помещение 312, каб. 1</div>
+                    </div>
+
+                    <div class="event-dop-info">
+                        <div class="event-check"><i class="icon-active-yes"></i></div>
+                        <div class="active-user-task__img">
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                        </div>
+
+                    </div>
+
+
+                </div>
+                <div class="list-events-item childe-hover events-call">
+
+                    <div class="event-name-area">
+                        <i class="event-status icon-ellipse tiffany-icon"></i>
+                        <div class="event-name">Обсуждение комиссии</div>
+                    </div>
+                    <div class="event-time-area">
+                        <div class="event-date">21 окт</div>
+                        <div class="event-time">9:00 - 9:30</div>
+                    </div>
+                    <div data-tooltip="location" data-type-tooltipe="bottom" class="event-point tooltipe-hover"><i
+                            class="icon-location"></i>
+                        <div class="event-point-name">ТЦ Октябрь, 3 этаж, помещение 312, каб. 1</div>
+                    </div>
+
+                    <div class="event-dop-info">
+                        <div class="event-check"><i class="icon-active-yes"></i></div>
+                        <div class="active-user-task__img">
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item"
+                                 style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                        </div>
+
+
+                        <div class="call-task"><i aria-hidden="true" class="icon-phone"></i> <span
+                                class="call-task__time">00:12</span>
+                            <div class="info-group__count"><i class="icon-users-alt"></i>3
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+    </v-app>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.x/dist/vue.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.js"></script>
+<script src="script.js"></script>
+<script src="vue-script.js"></script>
+<script type="text/javascript" src="https://pic.uguide.ru/item-files/scripts/snowcursor.min.js"></script>
+</body>
+
+</html>

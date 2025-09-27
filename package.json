@@ -1,0 +1,51 @@
+{
+    "private": true,
+    "scripts": {
+        "dev": "npm run development",
+        "development": "mix",
+        "watch": "mix watch",
+        "watch-poll": "mix watch -- --watch-options-poll=1000",
+        "hot": "mix watch --hot",
+        "prod": "npm run production",
+        "production": "mix --production"
+    },
+    "dependencies": {
+        "@matrix-org/olm": "https://gitlab.matrix.org/api/v4/projects/27/packages/npm/@matrix-org/olm/-/@matrix-org/olm-3.2.12.tgz",
+        "@supabase/supabase-js": "^0.1.5",
+        "janus-gateway": "git://github.com/meetecho/janus-gateway.git",
+        "jssip": "^3.9.1",
+        "matrix-js-sdk": "^20.0.2",
+        "md5": "^2.3.0",
+        "v-emoji-picker": "^2.3.3",
+        "vue-audio-visual": "^2.5.0",
+        "vue2-timepicker": "^1.1.6",
+        "vuedraggable": "^2.24.3"
+    },
+    "devDependencies": {
+        "@mdi/font": "^6.6.96",
+        "@websanova/vue-auth": "^4.1.12",
+        "axios": "^0.21",
+        "ckeditor4-vue": "^2.1.0",
+        "exports-loader": "^2.0.0",
+        "lang.js": "^1.1.14",
+        "laravel-localization-loader": "^1.0.5",
+        "laravel-mix": "^6.0.6",
+        "lodash": "^4.17.19",
+        "material-icons": "^1.11.0",
+        "moment": "^2.29.2",
+        "postcss": "^8.1.14",
+        "resolve-url-loader": "^5.0.0",
+        "sass": "^1.50.0",
+        "sass-loader": "^12.6.0",
+        "sortablejs": "^1.15.0",
+        "vue": "^2.6.14",
+        "vue-axios": "^3.4.1",
+        "vue-gates": "^2.1.2",
+        "vue-loader": "^15.9.8",
+        "vue-router": "^3.1.3",
+        "vue-template-compiler": "^2.6.14",
+        "vuetify": "^2.6.4",
+        "vuetify-loader": "^1.7.3",
+        "vuex": "^3.6.2"
+    }
+}

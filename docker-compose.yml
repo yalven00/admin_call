@@ -1,0 +1,127 @@
+version: '3'
+services:
+  app-nginx:
+    image: nginx:latest
+    container_name: app-nginx
+    volumes:
+      - ./images/nginx:/etc/nginx/conf.d
+      - ../:/var/www/app
+      - ./logs/nginx:/var/log/nginx
+      - ./keys:/etc/ssl/dls
+    depends_on:
+      - app-php
+      - app-node
+      - app-synapse
+    ports:
+      - "1080:80"
+      - "1443:443"
+      - "8009:8009"
+    networks:
+      - dls_one
+
+  app-php:
+    build: ./images/php
+    container_name: app-php
+    environment:
+      APP_DEBUG: 1
+    volumes:
+      - ../:/var/www/app
+      - ./images/php/custom_php.ini:/usr/local/etc/php/conf.d/custom_php.ini
+    depends_on:
+      - app-postgres
+    networks:
+      - dls_one
+
+  app-node:
+    image: node:latest
+    container_name: app-node
+    volumes:
+      - ../:/var/www/app
+      - ./logs/npm:/root/.npm/_logs
+    command: /bin/bash -c "cd /var/www/app && npm install && npm run dev"
+    networks:
+      - dls_one
+
+  #  app-pgbouncer:
+  #    build:
+  #      context: images/pgbouncer
+  #      dockerfile: Dockerfile
+  #    environment:
+  #      DB_USER: ${DB_USERNAME}
+  #      DB_PASSWORD: ${DB_PASSWORD}
+  #      DB_HOST: app-postgres
+  #      DB_NAME: ${DB_DATABASE}
+  #      POOL_MODE: transaction
+  #      ADMIN_USERS: ${DB_USERNAME}
+  #    depends_on:
+  #      - app-postgres
+  #    networks:
+  #      - dls_one
+
+  app-postgres:
+    container_name: app-postgres
+    hostname: app-postgres
+    build:
+      context: images/postgres
+      dockerfile: Dockerfile
+    volumes:
+      - ./data/postgres/pg_data:/var/lib/postgresql/data
+      - ./data/postgres/dumps:/tmp/
+      - ./images/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./images/postgres/matrix.sql:/docker-entrypoint-initdb.d/02-matrix.sql
+      - ./images/postgres/asterisk.sql:/docker-entrypoint-initdb.d/03-asterisk.sql
+    ports:
+      - "5532:5432"
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_PORT: ${DB_PORT}
+      POSTGRES_INITDB_ARGS: '--encoding=UTF-8 --lc-collate=C --lc-ctype=C'
+    networks:
+      - dls_one
+
+  app-synapse:
+    container_name: app-synapse
+    hostname: app-synapse
+    build:
+      context: data/synapse
+      dockerfile: docker/Dockerfile
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    image: docker.io/matrixdotorg/synapse:latest
+    environment:
+      - SYNAPSE_SERVER_NAME=${SYNAPSE_SERVER_NAME}
+      - SYNAPSE_REPORT_STATS=no
+      - SYNAPSE_ENABLE_REGISTRATION=yes
+      - SYNAPSE_LOG_LEVEL=INFO
+      - POSTGRES_DB=${DB_DATABASE}
+      - POSTGRES_USER=${DB_USERNAME}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - SYNAPSE_NO_TLS=1
+      - SYNAPSE_MAX_UPLOAD_SIZE=100M
+      - DOCKER_BUILDKIT=1
+    volumes:
+      - ./images/synapse:/data
+    ports:
+      - 8008:8008
+    networks:
+      - dls_one
+
+  app-asterisk:
+    container_name: app-asterisk
+    build:
+      context: ./
+      dockerfile: images/asterisk/Dockerfile
+    volumes:
+      - ./images/asterisk/logs:/var/log/asterisk
+    ports:
+      - 8088:8088
+      - 8089:8089
+      - 5038:5038
+      - 10100-10300:10100-10300/udp
+    networks:
+      - dls_one
+
+networks:
+  dls_one:

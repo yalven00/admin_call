@@ -1,0 +1,11 @@
+# IDE and SCM trash
+.idea/
+/.idea
+*.idea/*
+*/.idea/*
+
+# OS trash
+$RECYCLE.BIN/
+.DS_Store
+ehthumbs.db
+Thumbs.db

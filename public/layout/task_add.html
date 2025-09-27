@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+<!--    <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900" rel="stylesheet">-->
+<!--    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.x/css/materialdesignicons.min.css" rel="stylesheet">-->
+    <link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Задачи</title>
+</head>
+<body>
+<div id="app">
+<v-app>
+<div class="container">
+    <div class="container-content add-task task-card-info active-call">
+        <div class="call-block-top">
+            <i class="icon-calendar" aria-hidden="true"></i>
+            <span class="call-user-info">Обсуждение комиссии</span>
+            <div class="info-group__count"><i class="icon-users-alt"></i> 3</div>
+            <span class="call-block-top__time">00:42</span>
+            <button class="call-block-top__close-call">Выйти</button>
+        </div>
+        <div class="content-all-area content-all-area__column ">
+            <div class="task-list-block">
+                <div class="task-card-info-line">
+                    <div class="task-card-info-line-line-left">
+                        <div class="btn-active-menu change-status-task">
+                            <div class="status_work__bg-outline status_work task-card-status_btn">
+                                <i class="icon-play-video"></i>в работе<i class="icon-angle-down"></i>
+                            </div>
+
+                            <div class="dropdown-block">
+                                <div class="dropdown-block__item">
+                                    <div class="status_new"><i class="icon-plus"></i>в очереди</div>
+                                </div>
+                                <div class="dropdown-block__item">
+                                    <div class="status_work"><i class="icon-play-video"></i>в работе</div>
+                                </div>
+                                <div class="dropdown-block__item">
+                                    <div class="status_finish"><i class="icon-stop-video"></i>завершена</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="type-sprint-bg-outline">
+                            <i class="sprint icon-sprint"></i>
+                        </div>
+
+                        <div class="priority_critical btn-preority-bg btn-preority-bg__critical">
+                            <i class="icon-priority_critical"></i>
+                        </div>
+
+                        <div class="data-block sprint-data"><i class="icon-deadline"></i>21.09</div>
+                        <div class="data-block sprint-long-time"><i class="icon-clock-eight"></i>7 ч.</div>
+
+                        <div class="active-user-task__img">
+                            <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                            <div class="active-user-task__img-item">+9</div>
+                        </div>
+
+                        <div class="created-info-task">Создана 19.09 в 21:24</div>
+                    </div>
+                    <div class="sprint-info-line-tool">
+                        <button class="btn__not-bg tooltipe-hover"><i class="icon-phone"></i> <span class="tooltipe">Звонок</span></button>
+                        <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item"><i class="icon-bell-slash notifications-icon"></i>Выключить звук</li>
+                            </ul>
+                        </div>
+                        <div class="btn__not-bg"><i class="icon-times"></i></div>
+                    </div>
+
+                </div>
+                <div class="task-card-info__tool-area">
+                    <div class="task-card-info__tool">
+
+                            <div class="task-card-info__main">
+                                <div class="breadcrumbs-row">
+                                    <div class="btn__not-bg select_supertask ierarh-list-menu" @click="ierarhList = !ierarhList">
+                                        <i class="icon-hierarchy"></i>
+                                    </div>
+                                    <div class="select_supertask-list" v-bind:class="{ show: ierarhList }">
+                                        <div class="select_supertask-list-title">
+                                            Иерархия задач:
+                                        </div>
+                                        <div class="main-task">
+                                            DLS One <i class="priority_critical icon-priority_critical"></i>
+                                        </div>
+                                        <div class="task-name-area__item" data-numbertask="1">
+                                            <button class="open__subtask" data-parent="1">
+                                                <i class="icon-angle-down"></i>
+                                            </button>
+
+                                            <div class="task-item-name">
+                                                <span class="task-item-name__text">Разработка приложения</span><i class="priority_high icon-priority_high"></i>
+                                            </div>
+                                        </div>
+                                        <div class="task-parent-area" data-parent="1">
+                                            <div class="task-name-area__item" data-numbertask="10">
+
+                                                <div class="task-item-name">
+                                                    <span class="task-item-name__text">Задача по документообороту</span><i class="priority_critical icon-priority_critical"></i>
+                                                </div>
+                                            </div>
+                                            <div class="task-name-area__item" data-numbertask="11">
+                                                <button class="open__subtask" data-parent="2">
+                                                    <i class="icon-angle-down"></i>
+                                                </button>
+
+                                                <div class="task-item-name">
+                                                    <span class="task-item-name__text">Задача по документообороту</span><i class="priority_low icon-priority_low"></i>
+                                                </div>
+                                            </div>
+                                            <div class="task-parent-area" data-parent="2">
+                                                <div class="task-name-area__item" data-numbertask="12">
+
+                                                    <div class="task-item-name">
+                                                        <span class="task-item-name__text">Задача по документообороту</span><i class="priority_low icon-priority_low"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="task-name-area__item" data-numbertask="13">
+                                                <button class="open__subtask" data-parent="3">
+                                                    <i class="icon-angle-down"></i>
+                                                </button>
+
+                                                <div class="task-item-name">
+                                                    <span class="task-item-name__text">Задача по документообороту</span><i class="priority_low icon-priority_low"></i>
+                                                </div>
+                                            </div>
+                                            <div class="task-parent-area" data-parent="3">
+                                                <div class="task-name-area__item" data-numbertask="14">
+
+                                                    <div class="task-item-name">
+                                                        <span class="task-item-name__text">Задача по документообороту</span><i class="priority_low icon-priority_low"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <v-icon>icon-angle-right</v-icon>
+                                    <v-breadcrumbs :items="breadcrumbs">
+                                        <template v-slot:divider>
+                                            <v-icon>icon-angle-right</v-icon>
+                                        </template>
+                                    </v-breadcrumbs>
+                                </div>
+                                <div class="task-card-info__name">
+                                    <div class="task-card-info__name-text">Нарисовать иллюстрации для сайта</div>
+                                    <div class="task-card-info__name-description" v-bind:class="{'show-all-text': showMore}">Наси-горенг (индон. и малайск. nasi goreng, буквально — «жареный рис») — блюдо ряда национальных кухонь Юго-Восточной Азии, прежде всего — индонезийской. Представляет собой обжаренную в растительном масле смесь риса с измельчёнными продуктами животного или растительного происхождения. По мнению большинства специалистов, технология приготовления этого кушанья была заимствована в середине нашей эры из китайской кухни. Наси-горенг (индон. и малайск. nasi goreng, буквально — «жареный рис») — блюдо ряда национальных кухонь Юго-Восточной Азии, прежде всего — индонезийской. Представляет собой обжаренную в растительном масле смесь риса с измельчёнными продуктами животного или растительного происхождения. По мнению большинства специалистов, технология приготовления этого кушанья была заимствована в середине нашей эры из китайской кухни.</div>
+                                    <div class="more-text-description" @click="showMore = !showMore">{{ showMore ? 'Свернуть' : 'Показать полностью' }} <i class="icon-angle-down"></i></div>
+<!--                                    <div class="chat_cart__more-message">Показать полностью <i class="icon-angle-down"></i></div>-->
+                                </div>
+                                <div class="add-cart-tem">
+                                    <div class="task-card-info__tool-item-name">
+                                        <div class="task-card-info__tool-item-name-left">
+                                            <i class="icon-hierarchy-up icon-label"></i>
+                                            <span class="name-text">Надзадача</span>
+                                            <button class="btn-round"><i class="icon-sync"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="task-card-info__tool-item-area">
+                                        <div class="subtask-item">
+                                            <div class="subtask-item-left">
+                                                <i class="icon-file-check task-list__item-type"></i>
+                                                <div class="subtask-item-name">
+                                                    <div class="subtask-item-name-text">Создать дизайн</div>
+                                                </div>
+                                                <div class="status_new__bg status_new status-label">
+                                                    <i class="icon-plus"></i>в очереди
+                                                </div>
+                                            </div>
+                                            <div class="subtask-item-right">
+                                                <div class="active-user-task__img">
+                                                    <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                                </div>
+                                                <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                                <div class="task-file"><i class="icon-paperclip"></i>1</div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="subtask-item">
+                                            <div class="subtask-item-left">
+                                                <i class="icon-file-check task-list__item-type"></i>
+                                                <div class="subtask-item-name">
+                                                    <div class="subtask-item-name-text">Создать дизайн</div>
+                                                </div>
+                                                <div class="status_new__bg status_new status-label">
+                                                    <i class="icon-plus"></i>в очереди
+                                                </div>
+                                            </div>
+                                            <div class="subtask-item-right">
+                                                <div class="active-user-task__img">
+                                                    <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                                </div>
+                                                <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                                <div class="task-file"><i class="icon-paperclip"></i>1</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="add-cart-tem">
+                                    <div class="task-card-info__tool-item-name">
+                                        <div class="task-card-info__tool-item-name-left">
+                                            <i class="icon-paperclip icon-label"></i>
+                                            <span class="name-text">Файлы</span>
+                                            <button class="btn-round"><i class="icon-plus"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="task-card-info__tool-item-area chat_cart__file-list">
+                                        <div class="chat_cart__file childe-hover">
+                                            <div class="chat_cart__file__type" data-type-file="pdf">pdf</div>
+                                            <div class="chat_cart__file__name">Важный файл.pdf</div>
+                                            <div class="chat_cart__file__size">127 KB</div>
+                                            <div class="chat_cart__file__tool">
+                                                <span class="file__tool-item file__close btn__not-bg"><i class="icon-times"></i></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="chat_cart__file childe-hover">
+                                            <div class="chat_cart__file__type" data-type-file="ppt">ppt</div>
+                                            <div class="chat_cart__file__name">Преза.ppt</div>
+                                            <div class="chat_cart__file__size">127 KB</div>
+                                            <div class="chat_cart__file__tool">
+                                                <span class="file__tool-item file__close btn__not-bg"><i class="icon-times"></i></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="chat_cart__file childe-hover">
+                                            <div class="chat_cart__file__type" data-type-file="docx">doc</div>
+                                            <div class="chat_cart__file__name">Важный файл.doc</div>
+                                            <div class="chat_cart__file__size">127 KB</div>
+                                            <div class="chat_cart__file__tool">
+                                                <span class="file__tool-item file__close btn__not-bg"><i class="icon-times"></i></span>
+                                            </div>
+                                        </div>
+                                        <div class="more-file">+24</div>
+                                    </div>
+                                </div>
+
+
+                                <div class="task-card-info__tool-item-name">
+                                    <div class="task-card-info__tool-item-name-left">
+                                        <i class="icon-calendar icon-label"></i>
+                                        <span class="name-text">Мероприятия</span>
+                                        <button class="btn-round"><i class="icon-plus"></i></button>
+                                    </div>
+                                    <div class="task-card-info__tool-item-name-right">
+                                        <div class="btn-text"><i class="icon-sort-1"></i>Показать все</div>
+                                    </div>
+                                </div>
+
+                                <div class="task-card-info__tool-item-area list-events">
+                                    <div class="list-events-item childe-hover tooltip-available">
+                                        <div class="list-events-item-left">
+                                            <i class="event-status icon-ellipse purple-icon tooltipe-hover" data-tooltip="type-event" data-type-tooltipe="bottom"></i>
+                                            <div class="event-name">Утренний планинг</div>
+                                            <div class="event-date">21 окт</div>
+                                            <div class="event-time">9:00 - 9:30</div>
+                                            <div class="event-point tooltipe-hover" data-tooltip="location" data-type-tooltipe="bottom">
+                                                <i class="icon-location"></i>
+                                                <div class="event-point-name">ТЦ Октябрь, 3 этаж, помещение 312, каб. 1</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="list-events-item-right">
+                                            <div class="active-user-task__img">
+                                                <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                                <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                                <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                            </div>
+                                        </div>
+                                        <span class="tooltipe tooltipe-air tooltipe-location">ТЦ Октябрь, 3 этаж, помещение 312, каб. 1</span>
+                                        <span class="tooltipe tooltipe-air tooltipe-type-event">Онлайн</span>
+                                    </div>
+
+                                    <div class="list-events-item childe-hover tooltip-available">
+                                        <div class="list-events-item-left">
+                                            <i class="event-status icon-ellipse tiffany-icon tooltipe-hover" data-tooltip="type-event" data-type-tooltipe="bottom"></i>
+                                            <div class="event-name">Обсуждение комиссии</div>
+                                            <div class="event-date">21 окт</div>
+                                            <div class="event-time">9:00 - 9:30</div>
+
+                                        </div>
+
+                                        <div class="list-events-item-right">
+                                            <div class="active-user-task__img">
+                                                <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                                <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                                <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                            </div>
+                                            <div class="event-check tooltipe-hover" data-tooltip="check-event" data-type-tooltipe="bottom">
+                                                <i class="icon-active-yes"></i>
+                                            </div>
+                                        </div>
+
+                                        <span class="tooltipe tooltipe-air tooltipe-type-event">Оффлайн</span>
+                                        <span class="tooltipe tooltipe-air tooltipe-check-event">Участвую</span>
+                                    </div>
+
+                                    <div class="list-events-item childe-hover tooltip-available">
+                                        <div class="list-events-item-left">
+                                            <i class="event-status icon-ellipse tiffany-icon"></i>
+                                            <div class="event-name">Обсуждение комиссии</div>
+                                            <div class="event-date">21 окт</div>
+                                            <div class="event-time">9:00 - 9:30</div>
+
+                                        </div>
+
+                                        <div class="list-events-item-right">
+                                            <div class="active-user-task__img">
+                                                <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                                <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                                <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                            </div>
+                                            <div class="event-no-check">
+                                                <i class="icon-times tooltipe-hover" data-tooltip="check-event" data-type-tooltipe="bottom"></i>
+                                            </div>
+                                        </div>
+
+                                        <span class="tooltipe tooltipe-air tooltipe-check-event">Не участвую</span>
+                                    </div>
+
+                                    <div class="list-events-item childe-hover events-call">
+                                        <div class="list-events-item-left">
+                                            <i class="event-status icon-ellipse tiffany-icon"></i>
+                                            <div class="event-name">Обсуждение комиссии</div>
+                                            <div class="event-date">21 окт</div>
+                                            <div class="event-time">9:00 - 9:30</div>
+
+                                        </div>
+
+                                        <div class="list-events-item-right">
+                                            <div class="call-task">
+                                                <i aria-hidden="true" class="icon-phone"></i>
+                                                <span class="call-task__time">00:12</span>
+                                                <div class="info-group__count">
+                                                    <i class="icon-users-alt"></i>3
+                                                </div>
+                                            </div>
+                                            <div class="event-check">
+                                                <i class="icon-active-yes"></i>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="more-btn-width">Еще 7 мероприятий</div>
+                                </div>
+
+                                <div class="task-card-info__tool-item-name">
+                                    <div class="task-card-info__tool-item-name-left">
+                                        <i class="icon-sprint icon-label"></i>
+                                        <span class="name-text">Спринты</span>
+                                        <button class="btn-round"><i class="icon-plus"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="task-card-info__tool-item-area card-task-sprint-list">
+
+                                    <div class="card-task-sprint-list-item childe-hover sprint-finished">
+                                        <div class="card-task-sprint-list__name-status">
+                                            <div class="card-task-sprint-list__name-text">
+                                                Sprint 12-2455
+                                            </div>
+                                            <div class="status_finish status_finish__outline status-no-icon">завершен</div>
+                                        </div>
+                                        <div class="card-task-sprint-list__tool">
+                                            <div class="card-task-sprint-list__tool-info">
+                                                <div class="data-block"><i class="icon-calendar"></i>07.09 - 21.09</div>
+                                                <div class="data-block"><i class="icon-check-circle"></i>3 из 7</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="card-task-sprint-list-item childe-hover">
+                                        <div class="card-task-sprint-list__name-status">
+                                            <div class="card-task-sprint-list__name-text">
+                                                Sprint 12-2455
+                                            </div>
+                                            <div class="status_work status_work__outline status-no-icon">В работе</div>
+                                        </div>
+                                        <div class="card-task-sprint-list__tool">
+                                            <div class="active-user-task__img"><div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div> <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div> <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div></div>
+                                            <div class="card-task-sprint-list__tool-info">
+                                                <div class="data-block"><i class="icon-calendar"></i>07.09 - 21.09</div>
+                                                <div class="data-block"><i class="icon-story-points"></i>16 \ 44</div>
+                                                <div class="data-block"><i class="icon-check-circle"></i>3 из 7</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="task-card-info__tool-item-name">
+                                    <div class="task-card-info__tool-item-name-left">
+                                        <i class="icon-check-square icon-label"></i>
+                                        <span class="name-text">Чек-лист</span>
+                                        <button class="btn-round"><i class="icon-plus"></i></button>
+                                    </div>
+                                </div>
+
+                                <div class="task-card-info__tool-item-area checkbox-list">
+                                    <v-checkbox
+                                            :on-icon="'icon-active-yes'"
+                                            :off-icon="'icon-checkbox'"
+                                            hide-details
+                                    >
+                                        <template v-slot:label>
+                                            Найти иллюстратора на freelance.ru <span class="btn__not-bg del-checbox"><i class='icon-trash-alt'></i></span>
+                                        </template>
+                                    </v-checkbox>
+                                    <v-checkbox
+                                            :on-icon="'icon-active-yes'"
+                                            :off-icon="'icon-checkbox'"
+                                            hide-details
+                                    >
+                                        <template v-slot:label>
+                                            Заплатить предоплату 85% <span class="btn__not-bg del-checbox"><i class='icon-trash-alt'></i></span>
+                                        </template>
+                                    </v-checkbox>
+                                    <v-checkbox
+                                            :on-icon="'icon-active-yes'"
+                                            :off-icon="'icon-checkbox'"
+                                            hide-details>
+
+                                            <template v-slot:label>
+                                                Загрузить картинки на сайт <span class="btn__not-bg del-checbox"><i class='icon-trash-alt'></i></span>
+                                            </template>
+                                    </v-checkbox>
+                                </div>
+
+                                <div class="task-card-info__tool-item-name">
+                                    <div class="task-card-info__tool-item-name-left">
+                                        <i class="icon-hierarchy icon-label"></i>
+                                        <span class="name-text">Подзадачи</span>
+                                        <button class="btn-round"><i class="icon-plus"></i></button>
+                                    </div>
+                                    <div class="task-card-info__tool-item-name-right">
+                                        <div class="btn-text"><i class="icon-sort-1"></i>Показать все</div>
+                                    </div>
+                                </div>
+
+                                <div class="task-card-info__tool-item-area">
+                                <div class="subtask-item">
+                                    <div class="subtask-item-left">
+                                        <i class="icon-file-check task-list__item-type"></i>
+                                        <div class="subtask-item-name">
+                                            <div class="subtask-item-name-text">Создать дизайн</div>
+                                        </div>
+                                        <div class="status_new__bg status_new status-label">
+                                            <i class="icon-plus"></i>в очереди
+                                        </div>
+                                    </div>
+                                    <div class="subtask-item-right">
+                                        <div class="active-user-task__img">
+                                            <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                        </div>
+                                        <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                        <div class="task-file"><i class="icon-paperclip"></i>1</div>
+                                    </div>
+                                </div>
+
+                                <div class="subtask-item">
+                                    <div class="subtask-item-left">
+                                        <i class="icon-file-check task-list__item-type"></i>
+                                        <div class="subtask-item-name">
+                                            <div class="subtask-item-name-text">Создать дизайн</div>
+                                        </div>
+                                        <div class="status_new__bg status_new status-label">
+                                            <i class="icon-plus"></i>в очереди
+                                        </div>
+                                    </div>
+                                    <div class="subtask-item-right">
+                                        <div class="active-user-task__img">
+                                            <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                        </div>
+                                        <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                        <div class="task-file"><i class="icon-paperclip"></i>1</div>
+                                    </div>
+                                </div>
+
+                                <div class="more-btn-width">Еще 4 подзадачи</div>
+                            </div>
+                            </div>
+                            <div class="task-card-info__addiction">
+                                <div class="task-card-info__addiction-tab"  @click="addiction = !addiction">
+                                    <button class="btn__not-bg" v-bind:class="{ 'active': addiction }"><i class="icon-priority_low"></i></button>
+                                    <div class="task-card-info__addiction-tab-name">Зависимости и блокировки</div>
+                                </div>
+                                <div class="task-card-info__addiction-list" v-if="addiction">
+                                    <div class="task-card-info__tool-item-name">
+                                        <div class="task-card-info__tool-item-name-left">
+                                            <i class="icon-link-h icon-label"></i>
+                                            <span class="name-text">Зависит от</span>
+                                            <button class="btn-round"><i class="icon-plus"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="task-card-info__tool-item-area">
+                                        <div class="subtask-item">
+                                            <div class="subtask-item-left">
+                                                <i class="icon-file-check task-list__item-type"></i>
+                                                <div class="subtask-item-name">Создать дизайн</div>
+                                                <div class="status_new__bg status-label status_new">
+                                                    <i class="icon-plus"></i>в очереди
+                                                </div>
+                                            </div>
+                                            <div class="subtask-item-right">
+                                                <div class="active-user-task__img">
+                                                    <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                                </div>
+                                                <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                                <div class="task-file"><i class="icon-paperclip"></i>1</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="subtask-item hidden-task">
+                                            <div class="subtask-item-left">
+                                                <i class="icon-eye-slash task-list__item-type"></i>
+                                                <div class="subtask-item-name">Неизвестная задача</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="task-card-info__tool-item-name">
+                                        <div class="task-card-info__tool-item-name-left">
+                                            <i class="icon-padlock icon-label"></i>
+                                            <span class="name-text">Блокирует</span>
+                                            <button class="btn-round"><i class="icon-plus"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="task-card-info__tool-item-area">
+                                        <div class="subtask-item">
+                                            <div class="subtask-item-left">
+                                                <i class="icon-file-check task-list__item-type"></i>
+                                                <div class="subtask-item-name">Создать дизайн</div>
+                                                <div class="status_new__bg status-label status_new">
+                                                    <i class="icon-plus"></i>в очереди
+                                                </div>
+                                            </div>
+                                            <div class="subtask-item-right">
+                                                <div class="active-user-task__img">
+                                                    <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div>
+                                                </div>
+                                                <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+                                                <div class="task-file"><i class="icon-paperclip"></i>1</div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                    </div>
+                    <div class="content-info">
+                        <div class="btn-detail-row">
+                            <div class="btn-detail-row-item  btn-detail" @click="detailTask = !detailTask, commentTask = !commentTask" v-bind:class="{ 'btn-detail-row-item__active': detailTask }">Детали</div>
+                            <div class="btn-detail-row-item btn-comment" @click="detailTask = !detailTask, commentTask = !commentTask" v-bind:class="{ 'btn-detail-row-item__active': commentTask }">Комментарии</div>
+                        </div>
+                        <div class="detail-task-area" v-if="detailTask">
+                            <div class="detail-task__status">
+                                <div class="detail-task__title">Cтатус</div>
+                                <div class="status_work status_work__bg status-label">
+                                    <i class="icon-play-video"></i>в работе
+                                </div>
+
+                                <div class="detail-task__title">Приоритет</div>
+
+                                <div class="btn-active-menu">
+                                <div class="priority_critical btn-preority-bg__critical task-card-preority_btn"><i class="icon-preority icon-priority_critical"></i>критичный<i class="icon-angle-down"></i>
+                                </div>
+                                    <div class="dropdown-block">
+                                        <div class="dropdown-block__item checkbox">
+                                            <input type="checkbox" class="cb"  id="f4_check1">
+                                            <label for="f4_check1">Все приоритеты</label>
+                                        </div>
+                                        <div class="dropdown-block__item checkbox">
+                                            <input type="checkbox" class="cb"  id="f4_check2">
+                                            <label for="f4_check2" class="priority_critical">
+                                                <i class="icon-priority_critical"></i>критичный
+                                            </label>
+                                        </div>
+                                        <div class="dropdown-block__item checkbox">
+                                            <input type="checkbox" class="cb"  id="f4_check3">
+                                            <label for="f4_check3" class="priority_high">
+                                                <i class="icon-priority_high"></i>высокий
+                                            </label>
+                                        </div>
+                                        <div class="dropdown-block__item checkbox">
+                                            <input type="checkbox" class="cb"  id="f4_check4">
+                                            <label for="f4_check4" class="priority_standart">
+                                                <i class="icon-priority_standart"></i>средний
+                                            </label>
+                                        </div>
+                                        <div class="dropdown-block__item checkbox">
+                                            <input type="checkbox" class="cb"  id="f4_check5">
+                                            <label for="f4_check5" class="priority_low">
+                                                <i class="icon-priority_low"></i>низкий
+                                            </label>
+                                        </div>
+                                        <div class="dropdown-block__item checkbox">
+                                            <input type="checkbox" class="cb"  id="f4_check6">
+                                            <label for="f4_check6" class="priority_minor">
+                                                <i class="icon-priority_minor"></i>незначительный
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="detail-task__title">Теги<button class="btn-round"><i class="icon-plus"></i></button></div>
+                            </div>
+                            <div class="detail-task__users border-bottom">
+                                <div class="detail-task__title">Автор</div>
+
+                                <div class="detail-task__users__autor">
+                                    <div class="chat_cart__avatar">
+                                        <div class="chat_cart__avatar__img" style="background-image: url(img/user.jpeg);">
+                                        </div>
+                                    </div>
+
+                                    <div class="chat_cart__avatar__name">
+                                        <span class="chat_cart__name">Владислав Петров</span>
+                                    </div>
+
+                                </div>
+
+                                <div class="detail-task__title">Исполнитель</div>
+
+                                <div class="active-user-task__img"><div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div> <div class="active-user-task__img-item" style="background-image: url(&quot;img/user.jpeg&quot;);"></div> <div class="active-user-task__img-item">+9</div></div>
+
+                                <div class="detail-task__title">Ответственный</div>
+
+                                <div class="detail-task__users__autor">
+                                    <div class="chat_cart__avatar">
+                                        <div class="chat_cart__avatar__img" style="background-image: url(img/user.jpeg);">
+                                        </div>
+                                    </div>
+
+                                    <div class="chat_cart__avatar__name">
+                                        <span class="chat_cart__name">Владислав Петров</span>
+                                    </div>
+
+                                    <button class="btn-round">
+                                        <i class="icon-plus"></i>
+                                    </button>
+                                </div>
+
+                                <div class="detail-task__title">Наблюдатель <button class="btn-round">
+                                    <i class="icon-plus"></i>
+                                </button></div>
+                            </div>
+                            <div class="detail-task__date">
+
+                                <div class="detail-task__title">Дата начала</div>
+
+                                <v-menu
+                                        ref="menu1"
+                                        v-model="menu1"
+                                        :close-on-content-click="false"
+                                        transition="scale-transition"
+                                        offset-y
+                                        max-width="290px"
+                                        min-width="auto"
+                                >
+                                    <template v-slot:activator="{ on, attrs }">
+                                        <v-text-field
+                                                v-model="date"
+                                                prepend-inner-icon="icon-calendar"
+                                                readonly
+                                                v-bind="attrs"
+                                                v-on="on"
+                                                hide-details
+                                                :append-icon="'icon-angle-down'"
+                                                class="date-input"
+                                        ></v-text-field>
+                                    </template>
+                                    <v-date-picker
+                                            v-model="date"
+                                            no-title
+                                            @input="menu1 = false"
+                                    ></v-date-picker>
+                                </v-menu>
+
+
+                                <div class="detail-task__title">Длительность</div>
+                                <v-text-field
+                                        v-model="numberValue"
+                                        hide-details
+                                        type="number"
+                                        class="date-input date-input-number"
+
+                                >
+                                    <template v-slot:append-outer>
+                                        <span class="append-input-text">дней</span>
+                                    </template>
+                                </v-text-field>
+                                <div class="date_details-input">
+                                    Предположительная дата окончания:
+                                    <span class="date-end">08.01.2022</span>
+                                </div>
+
+
+                                <div class="detail-task__title">Дедлайн</div>
+
+                                <v-menu
+                                        ref="menu1"
+                                        v-model="menu1"
+                                        :close-on-content-click="false"
+                                        transition="scale-transition"
+                                        offset-y
+                                        max-width="290px"
+                                        min-width="auto"
+                                >
+                                    <template v-slot:activator="{ on, attrs }">
+                                        <v-text-field
+                                                v-model="date"
+                                                prepend-inner-icon="icon-calendar"
+                                                readonly
+                                                v-bind="attrs"
+                                                v-on="on"
+                                                hide-details
+                                                :append-icon="'icon-angle-down'"
+                                                class="date-input"
+                                        ></v-text-field>
+                                    </template>
+                                    <v-date-picker
+                                            v-model="date"
+                                            no-title
+                                            @input="menu1 = false"
+                                    ></v-date-picker>
+                                </v-menu>
+                            </div>
+
+                        </div>
+                        <div class="comment-task-area" v-if="commentTask">
+                            <div class="comment-task-area__filter">
+                                <span>Показывать</span>
+                                <div class="btn-active-menu" v-bind:class="{'active': typeComment}">
+                                    <div class="btn-type-task"  @click="typeComment = !typeComment">комментарии и действия <i class="icon-angle-down"></i></div>
+                                    <ul class="chat_cart__active_menu" v-if="typeComment">
+                                        <li class="chat_cart__active_menu__item">только комментарии</li>
+                                        <li class="chat_cart__active_menu__item">комментарии и действия</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="block-box block-message-content__start answer-list">
+                                <div class="block-message-content__scroll">
+                                    <div class="chat_cart chat_cart__message">
+                                        <div class="chat_cart__avatar">
+                                            <div class="chat_cart__avatar__img yellow" style="background-image: url('img/user.jpeg')"></div>
+                                        </div>
+
+                                        <div class="chat_cart__avatar__description">
+                                            <div class="chat_cart__avatar__name">
+                                                <span class="chat_cart__name">Анастасия Павлова</span>
+                                                <span class="chat_cart__time">12:56</span></div>
+                                            <div class="chat_cart__avatar__message">Я сегодня не смогу придти на собрание.</div>
+                                        </div>
+
+                                        <div class="chat_cart__active-btn">
+                                            <button class="btn__not-bg"><i class="icon-share"></i></button>
+                                            <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                                <ul class="chat_cart__active_menu">
+                                                    <li class="chat_cart__active_menu__item">Копировать</li>
+                                                    <li class="chat_cart__active_menu__item">Редактировать</li>
+                                                    <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                                </ul>
+                                            </div>
+                                            <button class="btn__not-bg active-btn"><i class="icon-star-color"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="action-item">
+                                        <div class="action-item-description">
+                                            <i class="icon-info"></i>
+                                            <div class="chat_cart__avatar__name">
+                                                <span class="chat_cart__name">Владислав Петров</span>
+                                            </div>
+                                            <div class="action-item-name">
+                                                назначил себя исполнителем
+                                            </div>
+                                            <span class="chat_cart__time">12:56</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="action-item">
+                                        <div class="action-item-description">
+                                            <i class="icon-info"></i>
+                                            <div class="chat_cart__avatar__name">
+                                                <span class="chat_cart__name">Владислав Петров</span>
+                                            </div>
+                                            <div class="action-item-name">
+                                                изменил сроки задачи
+                                            </div>
+                                            <span class="chat_cart__time">12:56</span>
+                                        </div>
+                                        <div class="action-item-more-info">
+                                            <div class="change-date">
+                                                <div class="change-date__old">18.02.2022 в 16:00</div>
+                                                <i class="icon-angle-right"></i>
+                                                <div class="change-date__new">19.02.2022 в 16:00</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="action-item">
+                                        <div class="action-item-description">
+                                            <i class="icon-info"></i>
+                                            <div class="chat_cart__avatar__name">
+                                                <span class="chat_cart__name">Владислав Петров</span>
+                                            </div>
+                                            <div class="action-item-name">
+                                                изменил сроки задачи
+                                            </div>
+                                            <span class="chat_cart__time">12:56</span>
+                                        </div>
+                                        <div class="action-item-more-info">
+                                            <div class="chat_cart__file">
+                                                <div data-type-file="pdf" class="chat_cart__file__type">pdf</div>
+                                                <div class="chat_cart__file__name">Важный файл.pdf</div>
+                                                <div class="chat_cart__file__size">127 KB</div>
+                                                <div class="chat_cart__file__tool"><span class="file__tool-item file__close btn__not-bg"><i class="icon-times"></i></span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="chat_cart chat_cart__active chat_cart__message">
+                                        <div class="chat_cart__avatar">
+                                            <div class="chat_cart__avatar__img yellow" style="background-image: url('img/user.jpeg')"></div>
+                                        </div>
+
+                                        <div class="chat_cart__avatar__description">
+                                            <div class="chat_cart__avatar__name">
+                                                <span class="chat_cart__name">Анастасия Павлова</span>
+                                                <span class="chat_cart__time">12:48</span></div>
+                                            <div class="chat_cart__avatar__message">Представьте, что вам больше не нужно описывать детали проекта третьей стороне и объяснять все процессы. Вы мгновенно делитесь планом, на котором все действительно легко понять. Без создания аккаунта. Да, с DLS это очень просто. Вы мгновенно делитесь планом, на котором все действительно легко понять. Без создания аккаунта. Да, с DLS это очень просто. Вы мгновенно делитесь планом, на котором все действительно легко понять. Без создания аккаунта. Да, с DLS это очень просто.
+                                            </div>
+                                            <div class="chat_cart__more-message">Показать полностью <i class="icon-angle-down"></i></div>
+
+                                        </div>
+
+                                        <div class="chat_cart__active-btn">
+                                            <button class="btn__not-bg"><i class="icon-share"></i></button>
+                                            <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                                <ul class="chat_cart__active_menu">
+                                                    <li class="chat_cart__active_menu__item">Копировать</li>
+                                                    <li class="chat_cart__active_menu__item">Редактировать</li>
+                                                    <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                                </ul>
+                                            </div>
+                                            <button class="btn__not-bg"><i class="icon-star"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="chat_cart chat_cart__message">
+                                        <div class="chat_cart__avatar">
+                                            <div class="chat_cart__avatar__img yellow" style="background-image: url('img/user.jpeg')"></div>
+                                        </div>
+
+                                        <div class="chat_cart__avatar__description">
+                                            <div class="chat_cart__avatar__name">
+                                                <span class="chat_cart__name">Анастасия Павлова</span>
+                                                <span class="chat_cart__time">12:48</span></div>
+                                            <div class="chat_cart__avatar__message">Представьте, что вам больше не нужно описывать детали проекта третьей стороне и объяснять все процессы. Вы мгновенно делитесь планом, на котором все действительно легко понять
+                                            </div>
+                                        </div>
+
+                                        <div class="chat_cart__active-btn">
+                                            <button class="btn__not-bg"><i class="icon-share"></i></button>
+                                            <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                                <ul class="chat_cart__active_menu">
+                                                    <li class="chat_cart__active_menu__item">Копировать</li>
+                                                    <li class="chat_cart__active_menu__item">Редактировать</li>
+                                                    <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                                </ul>
+                                            </div>
+                                            <button class="btn__not-bg"><i class="icon-star"></i></button>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="chat_cart chat_cart__message">
+                                        <div class="chat_cart__avatar">
+                                            <div class="chat_cart__avatar__img yellow">M</div>
+                                        </div>
+
+                                        <div class="chat_cart__avatar__description">
+                                            <div class="chat_cart__avatar__name">
+                                                <span class="chat_cart__name">Максим Михайлов-Скворцов</span>
+                                                <span class="chat_cart__time">12:48</span></div>
+                                            <div class="chat_cart__avatar__message">Представьте, что вам больше не нужно описывать детали проекта третьей стороне и объяснять все процессы. Вы мгновенно делитесь планом, на котором все действительно легко понять
+                                            </div>
+                                        </div>
+
+                                        <div class="chat_cart__active-btn">
+                                            <button class="btn__not-bg"><i class="icon-share"></i></button>
+                                            <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                                <ul class="chat_cart__active_menu">
+                                                    <li class="chat_cart__active_menu__item">Копировать</li>
+                                                    <li class="chat_cart__active_menu__item">Редактировать</li>
+                                                    <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                                </ul>
+                                            </div>
+                                            <button class="btn__not-bg"><i class="icon-star"></i></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="chat_cart chat_cart__message">
+                                        <div class="chat_cart__avatar">
+                                            <div class="chat_cart__avatar__img yellow" style="background-image: url('img/user.jpeg')"></div>
+                                        </div>
+
+                                        <div class="chat_cart__avatar__description">
+                                            <div class="chat_cart__avatar__name">
+                                                <span class="chat_cart__name">Анастасия Павлова</span>
+                                                <span class="chat_cart__time">12:56</span></div>
+                                            <div class="chat_cart__avatar__message">У меня появилась гениальная идея для задачи</div>
+                                            <div class="chat_cart__message-forward">
+                                                <a href="dls-one.com">dls-one.com</a>
+                                                <div class="chat_cart__message-link__title">Индивидуальная экосистема вашей компании.</div>
+                                                <div class="chat_cart__message-link__description">На данный момент существует множество готовых решений ПО, решающих локальные задачи. Их минус состоит в том, что они разрабатываются для общей аудитории и...</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="chat_cart__active-btn">
+                                            <button class="btn__not-bg"><i class="icon-share"></i></button>
+                                            <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                                <ul class="chat_cart__active_menu">
+                                                    <li class="chat_cart__active_menu__item">Копировать</li>
+                                                    <li class="chat_cart__active_menu__item">Редактировать</li>
+                                                    <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                                </ul>
+                                            </div>
+                                            <button class="btn__not-bg"><i class="icon-star"></i></button>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="chat_cart chat_cart__message">
+                                        <div class="chat_cart__avatar">
+                                            <div class="chat_cart__avatar__img yellow" style="background-image: url('img/user.jpeg')"></div>
+                                        </div>
+
+                                        <div class="chat_cart__avatar__description">
+                                            <div class="chat_cart__avatar__name">
+                                                <span class="chat_cart__name">Анастасия Павлова</span>
+                                                <span class="chat_cart__time">12:56</span></div>
+                                            <div class="chat_cart__avatar__message">У меня появилась гениальная идея для задачи</div>
+                                            <div class="chat_cart__message-forward">
+                                                <div class="chat_cart chat_cart__message">
+                                                    <div class="chat_cart__avatar__description">
+                                                        <div class="chat_cart__avatar__name"><i class="icon-share"></i> Анастасия Павлова <span class="chat_cart__time">12:56</span></div>
+                                                        <div class="chat_cart__avatar__message">Представьте, что вам больше не нужно описывать детали проекта третьей стороне и объяснять все процессы. Вы мгновенно делитесь планом, на котором все действительно легко понять. Без создания аккаунта. Да, с DLS это очень просто. Вы мгновенно делитесь планом Без создания аккаунта. Да, с DLS это очень просто.</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="chat_cart__active-btn">
+                                            <button class="btn__not-bg"><i class="icon-share"></i></button>
+                                            <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                                <ul class="chat_cart__active_menu">
+                                                    <li class="chat_cart__active_menu__item">Копировать</li>
+                                                    <li class="chat_cart__active_menu__item">Редактировать</li>
+                                                    <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                                </ul>
+                                            </div>
+                                            <button class="btn__not-bg"><i class="icon-star"></i></button>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="chat_cart chat_cart__message">
+                                        <div class="chat_cart__avatar">
+                                            <div class="chat_cart__avatar__img yellow" style="background-image: url('img/user.jpeg')"></div>
+                                        </div>
+
+                                        <div class="chat_cart__avatar__description">
+                                            <div class="chat_cart__avatar__name">
+                                                <span class="chat_cart__name">Анастасия Павлова</span>
+                                                <span class="chat_cart__time">12:56</span></div>
+                                            <div class="chat_cart__avatar__message">У меня появилась гениальная идея для задачи</div>
+                                            <div class="chat_cart__message-file">
+
+                                            </div>
+                                        </div>
+
+                                        <div class="chat_cart__active-btn">
+                                            <button class="btn__not-bg"><i class="icon-share"></i></button>
+                                            <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                                <ul class="chat_cart__active_menu">
+                                                    <li class="chat_cart__active_menu__item">Копировать</li>
+                                                    <li class="chat_cart__active_menu__item">Редактировать</li>
+                                                    <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                                </ul>
+                                            </div>
+                                            <button class="btn__not-bg"><i class="icon-star"></i></button>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</v-app>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.x/dist/vue.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.js"></script>
+<script src="script.js"></script>
+<script src="vue-script.js"></script>
+</body>
+
+</html>

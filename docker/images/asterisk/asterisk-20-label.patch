@@ -1,0 +1,56 @@
+--- ./bridges/bridge_softmix.c	2022-10-19 17:31:39.000000000 +0300
++++ ./bridges/bridge_softmix-label.c	2023-01-30 11:50:02.528732622 +0300
+@@ -635,7 +635,7 @@
+ 
+ 	ast_channel_lock(joiner->chan);
+ 	res = append_source_streams(joiner_video, ast_channel_name(joiner->chan),
+-		bridge->softmix.send_sdp_label ? ast_channel_uniqueid(joiner->chan) : NULL,
++		ast_channel_uniqueid(joiner->chan),
+ 		ast_channel_get_stream_topology(joiner->chan));
+ 	sc->topology = ast_stream_topology_clone(ast_channel_get_stream_topology(joiner->chan));
+ 	ast_channel_unlock(joiner->chan);
+@@ -652,7 +652,7 @@
+ 			ast_channel_name(participant->chan));
+ 		ast_channel_lock(participant->chan);
+ 		res = append_source_streams(sc->topology, ast_channel_name(participant->chan),
+-			bridge->softmix.send_sdp_label ? ast_channel_uniqueid(participant->chan) : NULL,
++			ast_channel_uniqueid(participant->chan),
+ 			ast_channel_get_stream_topology(participant->chan));
+ 		ast_channel_unlock(participant->chan);
+ 		if (res) {
+@@ -1127,7 +1127,7 @@
+ 
+ 	ast_channel_lock(source->chan);
+ 	res = append_source_streams(source_video, ast_channel_name(source->chan),
+-		bridge->softmix.send_sdp_label ? ast_channel_uniqueid(source->chan) : NULL,
++		ast_channel_uniqueid(source->chan),
+ 		ast_channel_get_stream_topology(source->chan));
+ 	ast_channel_unlock(source->chan);
+ 	if (res) {
+@@ -2302,7 +2302,7 @@
+ 			if (ast_stream_get_state(new_stream) != AST_STREAM_STATE_REMOVED) {
+ 				/* If a stream renegotiates from non-video to video in a non-removed state we need to add it as a source */
+ 				if (append_source_stream(added_streams, ast_channel_name(bridge_channel->chan),
+-							bridge->softmix.send_sdp_label ? ast_channel_uniqueid(bridge_channel->chan) : NULL,
++							ast_channel_uniqueid(bridge_channel->chan),
+ 							new_stream, index)) {
+ 					SCOPE_EXIT_EXPR(goto cleanup, "%s: Couldn't append source stream %d:%s\n",  ast_channel_name(bridge_channel->chan),
+ 						index, ast_stream_get_name(new_stream));
+@@ -2320,7 +2320,7 @@
+ 				ast_stream_get_state(new_stream) != AST_STREAM_STATE_REMOVED) {
+ 			/* If a stream renegotiates and is added then we add it */
+ 			if (append_source_stream(added_streams, ast_channel_name(bridge_channel->chan),
+-						bridge->softmix.send_sdp_label ? ast_channel_uniqueid(bridge_channel->chan) : NULL,
++						ast_channel_uniqueid(bridge_channel->chan),
+ 						new_stream, index)) {
+ 				SCOPE_EXIT_EXPR(goto cleanup, "%s: Couldn't append source stream %d:%s\n",  ast_channel_name(bridge_channel->chan),
+ 					index, ast_stream_get_name(new_stream));
+@@ -2353,7 +2353,7 @@
+ 		}
+ 
+ 		if (append_source_stream(added_streams, ast_channel_name(bridge_channel->chan),
+-					bridge->softmix.send_sdp_label ? ast_channel_uniqueid(bridge_channel->chan) : NULL,
++					ast_channel_uniqueid(bridge_channel->chan),
+ 					stream, index)) {
+ 			SCOPE_EXIT_EXPR(goto cleanup, "%s: Couldn't append stream %d:%s\n",  ast_channel_name(bridge_channel->chan),
+ 				index, ast_stream_get_name(stream));

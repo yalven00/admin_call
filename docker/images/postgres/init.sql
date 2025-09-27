@@ -1,0 +1,3 @@
+\c dls_db;
+CREATE SCHEMA dls AUTHORIZATION dls_user;
+CREATE SCHEMA asterisk AUTHORIZATION dls_user;

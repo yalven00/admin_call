@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/vuetify@2.x/dist/vuetify.min.css" rel="stylesheet">
+
+    <title>Задачи</title>
+</head>
+<body>
+<div class="container">
+    <div class="menu">
+        <div class="menu__top-block">
+            <a href="#" class="top-box__menu logo-area">
+                <img src="img/logo.svg" alt="logo">
+            </a>
+
+            <div class="admin-btn-block">
+                <button class="btn btn__nemu tooltipe-hover"><i class="icon-user-square"></i><span class="tooltipe">Сотрудники</span>
+                </button>
+            </div>
+
+            <button class="btn btn__nemu btn__nemu__active"><i class="icon-comment-alt-lines"></i></button>
+            <button class="btn btn__nemu tooltipe-hover"><i class="icon-setting"></i> <span
+                    class="tooltipe">Настройки</span></button>
+        </div>
+        <div class="menu__bottom-block">
+            <button class="btn btn__nemu"><i class="icon-signout"></i></button>
+        </div>
+    </div>
+
+    <div class="container-content admin-panel">
+        <div class="content-all-area content-all-area__column ">
+            <div class="top-box">
+                <div class="tob-box__row tob-box__row__task">
+                    <div class="tob-box__task-list">
+                        <h2>Задачи</h2>
+                        <div class="btn-active-menu">
+                            <div class="btn-type-task">все <i class="icon-angle-down"></i></div>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item">Все</li>
+                                <li class="chat_cart__active_menu__item">По спринтам</li>
+                            </ul>
+                        </div>
+                        <div class="top-info-group-button">
+                            <button class="btn-round"><i class="icon-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="type-show-task">
+                        <button class="btn__not-bg-color btn__not-bg__active type-show-list" data-type="card"><i
+                                class="icon-list-ul"></i>Список</button>
+                        <button class="btn__not-bg-color type-show-user__list type-show-list" data-type="row"><i
+                                class="icon-canban"></i>Канбан-доска</button>
+                        <button class="btn__not-bg-color type-show-user__list type-show-list" data-type="row"><i
+                                class="icon-gant"></i>Гант</button>
+                    </div>
+                </div>
+            </div>
+            <div class="task-list-block">
+                <div class="task-filter-line">
+                    <div class="task-filter-line__left-block">
+                        <div class="btn-active-menu">
+                            <div class="btn-filter btn__not-bg-color">Моя роль <i class="icon-angle-down"></i></div>
+                            <div class="dropdown-block">
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f1_check1">
+                                    <label for="f1_check1">Все роли</label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f1_check2">
+                                    <label for="f1_check2">Исполнитель</label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f1_check3">
+                                    <label for="f1_check3">Автор</label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f1_check4">
+                                    <label for="f1_check4">Ответственный</label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f1_check5">
+                                    <label for="f1_check5">Наблюдатель</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-active-menu">
+                            <div class="btn-filter btn__not-bg-color">Тип <i class="icon-angle-down"></i></div>
+                            <div class="dropdown-block">
+                                <div class="dropdown-block__item">
+                                    Все типы
+                                </div>
+                                <div class="dropdown-block__item">
+                                    <i class="icon-check-circle"></i>Задача
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <i class="icon-file-check"></i>Документооборот
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-active-menu">
+                            <div class="btn-filter btn__not-bg-color">Статус <i class="icon-angle-down"></i></div>
+                            <div class="dropdown-block">
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f3_check1">
+                                    <label for="f3_check1">Все статусы</label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f3_check2">
+                                    <label for="f3_check2" class="status_new"><i class="icon-plus"></i>новая</label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f3_check3">
+                                    <label for="f3_check3" class="status_work"><i class="icon-play-video"></i>в работе</label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f3_check4">
+                                    <label for="f3_check4" class="status_finish"><i class="icon-stop-video"></i>завершена</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn-active-menu">
+                            <div class="btn-filter btn__not-bg-color">Приоритет <i class="icon-angle-down"></i></div>
+                            <div class="dropdown-block">
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f4_check1">
+                                    <label for="f4_check1">Все приоритеты</label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f4_check2">
+                                    <label for="f4_check2" class="priority_critical">
+                                        <i class="icon-priority_critical"></i>критичный
+                                    </label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f4_check3">
+                                    <label for="f4_check3" class="priority_high">
+                                        <i class="icon-priority_high"></i>высокий
+                                    </label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f4_check4">
+                                    <label for="f4_check4" class="priority_standart">
+                                        <i class="icon-priority_standart"></i>средний
+                                    </label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f4_check5">
+                                    <label for="f4_check5" class="priority_low">
+                                        <i class="icon-priority_low"></i>низкий
+                                    </label>
+                                </div>
+                                <div class="dropdown-block__item checkbox">
+                                    <input type="checkbox" class="cb"  id="f4_check6">
+                                    <label for="f4_check6" class="priority_minor">
+                                        <i class="icon-priority_minor"></i>незначительный
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="btn-active-menu">
+                            <div class="btn-filter btn__not-bg-color">Дедлайн <i class="icon-angle-down"></i></div>
+                        </div>
+                        <div class="btn-active-menu">
+                            <div class="btn-filter btn__not-bg-color">Еще <i class="icon-angle-down"></i></div>
+                        </div>
+                        <form action="" class="search-form">
+                            <i class="icon-search icons-search"></i>
+                            <input type="text" name="search" class="inpt-search" placeholder="Введите поисковый запрос">
+                            <span class="search-clean">
+                                <i class="icon-times icons-search"></i>
+                            </span>
+                        </form>
+
+                        <div class="clean-filter"><i class="icon-times"></i>Сбросить все</div>
+                    </div>
+                    <div class="control-list-task tooltip-available">
+                        <div class="hierarchy-btn">
+                            <div class="hierarchy-btn__info">
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider round"></span>
+                                </label>
+
+                                <span>Показать всю иерархию</span>
+                                <span class="info-label tooltipe-hover" data-tooltip="info-hierarchy"><i class="icon-info"></i></span>
+                            </div>
+                            <button class="btn__not-bg show-hierarchy"><i class="icon-hierarchy"></i></button>
+                        </div>
+                        <button class="btn__not-bg"><i class="icon-not-hierarchy"></i></button>
+                        <div class="tooltipe tooltipe-air tooltipe-info-hierarchy">
+                            В режиме просмотра будут показаны задачи, связанные с Вашими, в которых вы не участвуете:
+                            <ul>
+                                <li>Все задачи ниже по иерархии</li>
+                                <li>Одна задача выше по иерархии</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="task-kanban">
+                    <div class="task-kanban__item">
+                        <div class="task-kanban__item__tool">
+                            <div class="status_new__bg status_new tooltipe-hover" data-tooltip="change-status" data-type-tooltipe="bottom">
+                                <i class="icon-plus"></i>новая
+                            </div>
+                            <button class="btn-round"><i class="icon-plus"></i></button>
+                        </div>
+                        <div class="kanban-task-item">
+                            <div class="kanban-task-tem__header">
+                                <div class="kanban-task-tem__header-name">
+                                    <i class="icon-check-circle task-list__item-type"></i>
+                                    <div class="task-item-name">
+                                        <span class="task-item-name__text">Переделать коммерческое предложение по шаблону <i class="priority_critical icon-priority_critical"></i></span>
+
+                                    </div>
+                                </div>
+                                <div class="call-task">
+                                    <i class="icon-phone" aria-hidden="true"></i>
+                                    <span class="call-task__time">00:12</span>
+                                    <div class="info-group__count"><i class="icon-users-alt"></i>3</div>
+                                </div>
+                                <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Редактировать</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="kanban-task-item__description">
+                                Ещё вчера нужен высококачественный сайт, на котором будут все наши конкурентные преимущества. А когда
+                            </div>
+                            <div class="kanban-task-item__autor">
+                                Я автор
+                            </div>
+
+                            <div class="kanban-task-item__tool">
+                                <div class="kanban-task-item__tool-left">
+                                    <div class="active-user-task__img">
+                                        <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                        <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                        <div class="active-user-task__img-item">+9</div>
+                                    </div>
+
+                                    <div class="child-task"><i class="icon-hierarchy"></i>1</div>
+
+                                    <div class="data-block date-late"><i class="icon-deadline"></i>21.09</div>
+
+                                </div>
+                                <div class="task-list__item-tag">
+                                    <div class="tag-label">Дизайн</div>
+                                    <div class="tag-label">+4</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kanban-task-item">
+                            <div class="kanban-task-tem__header">
+                                <div class="kanban-task-tem__header-name">
+                                    <i class="icon-file-check task-list__item-type"></i>
+                                    <div class="task-item-name">
+                                        <span class="task-item-name__text">Редизайн сайта <i class="priority_standart icon-priority_standart"></i></span>
+
+                                    </div>
+                                </div>
+
+                                <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Редактировать</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="kanban-task-item__autor">
+                                Я исполнитель
+                            </div>
+
+                            <div class="kanban-task-item__tool">
+                                <div class="kanban-task-item__tool-left">
+                                    <div class="active-user-task__img">
+                                        <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                    </div>
+
+                                    <div class="child-task"><i class="icon-hierarchy"></i>0</div>
+
+
+                                </div>
+                                <div class="task-list__item-tag">
+                                    <div class="tag-label">IT</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="kanban-task-item">
+                            <div class="kanban-task-tem__header">
+                                <div class="kanban-task-tem__header-name">
+                                    <i class="icon-file-check task-list__item-type"></i>
+                                    <div class="task-item-name">
+                                        <span class="task-item-name__text">Задача по документообороту <i class="priority_standart icon-priority_standart"></i></span>
+
+                                    </div>
+                                </div>
+
+                                <div class="btn__not-bg btn-active-menu childe-hover"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Редактировать</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="kanban-task-item__autor">
+                                Я автор
+                            </div>
+                            <div class="data-block date-late"><i class="icon-deadline"></i>21.09</div>
+
+                            <div class="kanban-task-item__tool">
+                                <div class="kanban-task-item__tool-left">
+                                    <div class="active-user-task__img">
+                                        <div class="active-user-task__img-item" style="background-image: url('img/user.jpeg')"></div>
+                                    </div>
+
+                                    <div class="child-task"><i class="icon-hierarchy"></i>0</div>
+
+
+                                </div>
+                                <div class="task-list__item-tag">
+                                    <div class="tag-label">IT</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="task-kanban__item"></div>
+                    <div class="task-kanban__item"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/vue/2.5.2/vue.min.js"></script>
+<!-- CDNJS :: Sortable (https://cdnjs.com/) -->
+<script src="//cdn.jsdelivr.net/npm/sortablejs@1.8.4/Sortable.min.js"></script>
+<!-- CDNJS :: Vue.Draggable (https://cdnjs.com/) -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/Vue.Draggable/2.20.0/vuedraggable.umd.min.js"></script>
+</body>
+
+</html>

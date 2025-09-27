@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="jquery.fancybox.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Forward</title>
+</head>
+<body>
+<div class="container">
+    <div class="menu">
+        <div class="menu__top-block">
+            <a href="#" class="top-box__menu logo-area">
+                <img src="img/logo.svg" alt="logo">
+            </a>
+
+            <button class="btn btn__nemu btn__nemu__active"><i class="icon-comment-alt-lines"></i></button>
+            <button class="btn btn__nemu tooltipe-hover"><i class="icon-setting"></i> <span class="tooltipe">Настройки</span></button>
+        </div>
+        <div class="menu__bottom-block">
+            <button class="btn btn__nemu"><i class="icon-signout"></i></button>
+        </div>
+    </div>
+    <div class="container-content">
+        <div class="group-list">
+
+            <div class="top-box">
+                <h2>Сообщения</h2>
+            </div>
+            <div class="block-box">
+                <ul class="menu-list-link">
+                    <li>
+                        <a href="#" class="menu-list-link__item">
+                            <i class="icon-list-ul icon" aria-hidden="true"></i>
+                            <div class="menu-list-link__title-area">
+                                <span class="menu-list-link__title">Личные чаты</span>
+                            </div>
+                            <span class="count">3</span>
+                        </a>
+
+                    </li>
+                    <li>
+                        <a href="#" class="menu-list-link__item">
+                            <i class="icon-star icon" aria-hidden="true"></i>
+                            <div class="menu-list-link__title-area">
+                                <span class="menu-list-link__title">Важные</span>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="menu-list-link__item">
+                            <i class="icon-comment-lines icon" aria-hidden="true"></i>
+                            <div class="menu-list-link__title-area">
+                                <span class="menu-list-link__title">Мои ответы</span>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="group-list-area">
+                <div class="group-list-area__title">Группы <button class="btn-round btn__add-user-group"><i class="icon-plus"></i></button></div>
+                <div class="block-box">
+                    <form action="" class="search-form search-form__group">
+                        <i class="icon-search icons-search"></i>
+                        <input type="text" name="search" class="inpt-search" placeholder="Поиск...">
+                        <span class="search-clean">
+                            <i class="icon-times icons-search"></i>
+                            </span>
+                    </form>
+                    <div class="group-list-area__scroll">
+                        <ul class="menu-list-link">
+                            <li>
+                                <a href="#" class="menu-list-link__item">
+                                    <div class="menu-list-link__title-area">
+                                        <span class="menu-list-link__title">Основная работа </span>
+                                    </div>
+                                    <span class="count">2</span>
+                                </a>
+
+                            </li>
+                            <li>
+                                <a href="#" class="menu-list-link__item">
+                                    <div class="menu-list-link__title-area">
+                                        <span class="menu-list-link__title">Курилка </span>
+                                    </div>
+                                    <span class="count">1</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="menu-list-link__item">
+                                    <div class="menu-list-link__title-area">
+                                        <span class="menu-list-link__title">Командировки</span>
+                                    </div>
+                                    <span class="count">2</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="menu-list-link__item">
+                                    <div class="menu-list-link__title-area">
+                                        <span class="menu-list-link__title">Топ-менеджмент</span>
+                                    </div>
+                                </a>
+                            </li>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="bottom-box">
+                <div class="chat_cart">
+                    <div class="chat_cart__avatar chat_cart__avatar__small online">
+                        <div class="chat_cart__avatar__img" style="background-image: url('img/user.jpeg')"></div>
+                    </div>
+
+                    <div class="chat_cart__avatar__description">
+                        <div class="chat_cart__avatar__name">
+                            <span class="chat_cart__name">Михаил Михайлов</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-area">
+        <div class="chat-content  chat-content__2-3">
+            <div class="top-box">
+                <div class="tob-box__row">
+                    <div class="tob-box__name-user">
+                        <h2>Курилка</h2>
+                        <div class="top-info-group-button">
+                            <div class="info-group__count"><i class="icon-users-alt"></i> 6</div>
+                            <button class="btn-round"><i class="icon-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="active-button-list">
+                        <button class="btn__not-bg"><i class="icon-search"></i></button>
+                        <button class="btn__not-bg tooltipe-hover"><i class="icon-phone"></i> <span class="tooltipe">Звонок</span></button>
+                        <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item"><i class="icon-bell-slash notifications-icon"></i>Выключить звук</li>
+                            </ul>
+                        </div>
+                        <button class="btn__not-bg btn-show-answer-active tooltipe-hover"><i class="icon-web-section"></i><span class="tooltipe">Информация</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="block-box block-message-content">
+                <div class="block-message-content__scroll">
+                <div class="chat_cart chat_cart__message">
+                    <div class="chat_cart__avatar">
+                        <div class="chat_cart__avatar__img yellow" style="background-image: url('img/user.jpeg')"></div>
+                    </div>
+
+                    <div class="chat_cart__avatar__description">
+                        <div class="chat_cart__avatar__name">
+                            <span class="chat_cart__name">Анастасия Павлова</span>
+                            <span class="chat_cart__time">12:56</span></div>
+                        <div class="chat_cart__avatar__message">У меня появилась гениальная идея для задачи</div>
+                        <div class="chat_cart__message-forward">
+                            <div class="chat_cart chat_cart__message">
+                                <div class="chat_cart__avatar__description">
+                                    <div class="chat_cart__avatar__name"><i class="icon-share icon-forward"></i>
+                                        <span class="chat_cart__name">Анастасия Павлова</span>
+                                        <span class="chat_cart__time">12:56</span></div>
+                                    <div class="chat_cart__avatar__message">Представьте, что вам больше не нужно описывать детали проекта третьей стороне и объяснять все процессы. Вы мгновенно делитесь планом, на котором все действительно легко понять. Без создания аккаунта. Да, с DLS это очень просто. Вы мгновенно делитесь планом Без создания аккаунта. Да, с DLS это очень просто.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat_cart__active-btn">
+                        <button class="btn__not-bg"><i class="icon-share"></i></button>
+                        <button class="btn__not-bg"><i class="icon-comment-lines"></i></button>
+                        <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item">Копировать</li>
+                                <li class="chat_cart__active_menu__item">Редактировать</li>
+                                <li class="chat_cart__active_menu__item remove">Удалить</li>
+                            </ul>
+                        </div>
+                        <button class="btn__not-bg"><i class="icon-star"></i></button>
+                    </div>
+                </div>
+
+                <div class="chat_cart chat_cart__message">
+                    <div class="chat_cart__avatar">
+                        <div class="chat_cart__avatar__img yellow" style="background-image: url('img/user.jpeg')"></div>
+                    </div>
+
+                    <div class="chat_cart__avatar__description">
+                        <div class="chat_cart__avatar__name">
+                            <span class="chat_cart__name">Анастасия Павлова</span>
+                            <i class="icon-pen edit-message"></i><span class="chat_cart__time">18 февраля</span></div>
+                        <div class="chat_cart__avatar__message">Представьте, что вам больше не нужно описывать детали проекта третьей стороне и объяснять все процессы. Вы мгновенно делитесь планом, на котором все действительно легко понять. Без создания аккаунта. Да, с DLS это очень просто. Вы мгновенно делитесь планом Без создания аккаунта. Да, с DLS это очень просто.</div>
+                    </div>
+
+                    <div class="chat_cart__active-btn">
+                        <button class="btn__not-bg"><i class="icon-share"></i></button>
+                        <button class="btn__not-bg"><i class="icon-comment-lines"></i></button>
+                        <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item">Копировать</li>
+                                <li class="chat_cart__active_menu__item">Редактировать</li>
+                                <li class="chat_cart__active_menu__item remove">Удалить</li>
+                            </ul>
+                        </div>
+                        <button class="btn__not-bg"><i class="icon-star"></i></button>
+                    </div>
+                </div>
+
+                <div class="chat_cart chat_cart__message">
+                    <div class="chat_cart__avatar">
+                        <div class="chat_cart__avatar__img yellow" style="background-image: url('img/user.jpeg')"></div>
+                    </div>
+
+                    <div class="chat_cart__avatar__description">
+                        <div class="chat_cart__avatar__name">
+                            <span class="chat_cart__name">Анастасия Павлова</span>
+                            <span class="chat_cart__time">12:56</span>
+                        </div>
+                        <div class="chat_cart__avatar__message">У меня появилась гениальная идея для задачи</div>
+                        <div class="chat_cart__message-forward">
+                            <a href="dls-one.com">dls-one.com</a>
+                            <div class="chat_cart__message-link__title">Индивидуальная экосистема вашей компании.</div>
+                            <div class="chat_cart__message-link__description">На данный момент существует множество готовых решений ПО, решающих локальные задачи. Их минус состоит в том, что они разрабатываются для общей аудитории и...</div>
+                        </div>
+                    </div>
+
+                    <div class="chat_cart__active-btn">
+                        <button class="btn__not-bg"><i class="icon-share"></i></button>
+                        <button class="btn__not-bg"><i class="icon-comment-lines"></i></button>
+                        <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item">Копировать</li>
+                                <li class="chat_cart__active_menu__item">Редактировать</li>
+                                <li class="chat_cart__active_menu__item remove">Удалить</li>
+                            </ul>
+                        </div>
+                        <button class="btn__not-bg"><i class="icon-star"></i></button>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div class="block-box">
+                <form action="" class="send-message">
+
+                    <div class="send-message__textareaElement inpt" placeholder="Введите текст сообщения..." contenteditable></div>
+                    <div class="send-message__btn-area">
+                        <button class="btn__not-bg btn__add-file tooltipe-hover"><i class="icon-paperclip"></i><span class="tooltipe">Прикрепить файл</span></button>
+                        <button class="btn__not-bg btn__write-video tooltipe-hover"><i class="icon-video"></i><span class="tooltipe">Записать аудио</span></button>
+                        <button class="btn__not-bg btn__write-audio tooltipe-hover"><i class="icon-microphone"></i><span class="tooltipe">Записать видео</span></button>
+                        <button class="btn__not-bg btn__send-message"><i class="icon-message"></i></button>
+                    </div>
+
+                </form>
+                <br>
+                <form action="" class="send-message send-message__open">
+
+                    <div class="chat_cart__message-forward">
+                        <button class="btn__not-bg close-forward"><i class="icon-times"></i></button>
+                        <div class="chat_cart chat_cart__message">
+                            <div class="chat_cart__avatar__description">
+                                <div class="chat_cart__avatar__name"><i class="icon-share icon-forward"></i><span class="chat_cart__name">Анастасия Павлова</span></div>
+                                <div class="chat_cart__avatar__message">Представьте, что вам больше не нужно описывать детали проекта третьей стороне и объяснять все процессы. Вы мгновенно делитесь планом, на котором все действительно легко понять. Без создания аккаунта. Да, с DLS это очень просто. Вы мгновенно делитесь планом Без создания аккаунта. Да, с DLS это очень просто.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="send-message__textareaElement inpt" placeholder="Введите текст сообщения..." contenteditable></div>
+                    <div class="send-message__btn-area">
+                        <button class="btn__not-bg btn__add-file tooltipe-hover"><i class="icon-paperclip"></i><span class="tooltipe">Прикрепить файл</span></button>
+                        <button class="btn__not-bg btn__write-video tooltipe-hover"><i class="icon-video"></i><span class="tooltipe">Записать аудио</span></button>
+                        <button class="btn__not-bg btn__write-audio tooltipe-hover"><i class="icon-microphone"></i><span class="tooltipe">Записать видео</span></button>
+                        <button class="btn__not-bg btn__send-message"><i class="icon-message"></i></button>
+                    </div>
+
+
+                </form>
+<br>
+                <form action="" class="send-message send-message__open">
+
+                    <div class="chat_cart__message-forward">
+                        <button class="btn__not-bg close-forward"><i class="icon-times"></i></button>
+                        <div class="chat_cart chat_cart__message">
+                            <div class="chat_cart__avatar__description">
+                                <div class="chat_cart__avatar__name"><i class="icon-pen icon-forward"></i> Анастасия Павлова </div>
+                                <div class="chat_cart__avatar__message">Представьте, что вам больше не нужно описывать детали проекта третьей стороне и объяснять все процессы. Вы мгновенно делитесь планом, на котором все действительно легко понять. Без создания аккаунта. Да, с DLS это очень просто. Вы мгновенно делитесь планом Без создания аккаунта. Да, с DLS это очень просто.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="send-message__textareaElement inpt" placeholder="Введите текст сообщения..." contenteditable></div>
+                    <div class="send-message__btn-area">
+                        <button class="btn__not-bg btn__add-file tooltipe-hover"><i class="icon-paperclip"></i><span class="tooltipe">Прикрепить файл</span></button>
+                        <button class="btn__not-bg btn__write-video tooltipe-hover"><i class="icon-video"></i><span class="tooltipe">Записать аудио</span></button>
+                        <button class="btn__not-bg btn__write-audio tooltipe-hover"><i class="icon-microphone"></i><span class="tooltipe">Записать видео</span></button>
+                        <button class="btn__not-bg btn__send-message"><i class="icon-message"></i></button>
+                    </div>
+                </form>
+
+                <br>
+                <form action="" class="send-message send-message__open">
+
+                    <div class="chat_cart__message-forward">
+                        <div class="chat_cart__message-forward__link">
+                            <button class="btn__not-bg close-forward"><i class="icon-times"></i></button>
+                            <a href="dls-one.com">dls-one.com</a>
+                            <div class="chat_cart__message-link__title">Индивидуальная экосистема вашей компании.</div>
+                        </div>
+                    </div>
+
+                    <div class="send-message__textareaElement inpt" placeholder="Введите текст сообщения..." contenteditable></div>
+                    <div class="send-message__btn-area">
+                        <button class="btn__not-bg btn__add-file tooltipe-hover"><i class="icon-paperclip"></i><span class="tooltipe">Прикрепить файл</span></button>
+                        <button class="btn__not-bg btn__write-video tooltipe-hover"><i class="icon-video"></i><span class="tooltipe">Записать аудио</span></button>
+                        <button class="btn__not-bg btn__write-audio tooltipe-hover"><i class="icon-microphone"></i><span class="tooltipe">Записать видео</span></button>
+                        <button class="btn__not-bg btn__send-message"><i class="icon-message"></i></button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+        <div class="content-info">
+            <div class="top-box">
+                <div class="close-btn btn__not-bg"><i class="icon-times"></i></div>
+                <h3>Информация о группе</h3>
+            </div>
+            <div class="user-info-block">
+                <div class="user-info-block__name">Курилка</div>
+                <div class="user-info-block__active-button"><i class="icon-ellipsis-v"></i></div>
+            </div>
+
+            <div class="user-save-block">
+                <ul class="menu-list-link">
+
+                    <li class="menu-list-link__item" data-type="file">
+                        <i class="icon-file"></i><span>28 Файлов</span>
+                    </li>
+
+                    <li class="menu-list-link__item" data-type="link">
+                        <i class="icon-link-h"></i><span>12 Ссылок</span>
+                    </li>
+
+                    <li class="menu-list-link__item" data-type="photo">
+                        <i class="icon-image-v"></i><span>7 Фотографий</span>
+                    </li>
+
+                    <li class="menu-list-link__item" data-type="video">
+                        <i class="icon-video"></i><span>4 Видео</span>
+                    </li>
+
+                </ul>
+            </div>
+
+            <div class="info-group-button">
+                <div class="info-group__count"><i class="icon-users-alt"></i> 6 участников</div>
+                <button class="btn-round"><i class="icon-plus"></i></button>
+            </div>
+
+            <div class="user-group-list">
+                <div class="chat_cart group-user-important">
+                    <div class="chat_cart__avatar online">
+                        <div class="chat_cart__avatar__img" style="background-image: url('img/user.jpeg')"></div>
+                    </div>
+
+                    <div class="chat_cart__avatar__description">
+                        <div class="chat_cart__avatar__name">
+                            <span class="chat_cart__name">Максим Михайлов-Скворцов</span>
+                        </div>
+                        <div class="chat_cart__avatar__message">Создатель группы</div>
+                    </div>
+                    <div class="chat_cart__tool">
+                        <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item remove">Удалить из группы</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat_cart">
+                    <div class="chat_cart__avatar online">
+                        <div class="chat_cart__avatar__img" style="background-image: url('img/user.jpeg')"></div>
+                    </div>
+
+                    <div class="chat_cart__avatar__description">
+                        <div class="chat_cart__avatar__name">
+                            <span class="chat_cart__name">Владислав Петров</span>
+                        </div>
+                    </div>
+                    <div class="chat_cart__tool">
+                        <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item remove">Удалить из группы</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat_cart">
+                    <div class="chat_cart__avatar online">
+                        <div class="chat_cart__avatar__img green" >C</div>
+                    </div>
+
+                    <div class="chat_cart__avatar__description">
+                        <div class="chat_cart__avatar__name">
+                            <span class="chat_cart__name">Сергей Бухгалтерия</span>
+                        </div>
+                    </div>
+                    <div class="chat_cart__tool">
+                        <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item remove">Удалить из группы</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+
+        <div class="content-info content-info__element content-info__element-file">
+            <div class="top-box">
+                <button class="btn__not-bg btn__to-back btn__to-back-info"><i class="icon-arrow-left"></i></button>
+                <div class="top-box__name-area">
+                    <h3>Анастасия Павлова</h3>
+                    <div class="top-box__count-element">28 Файлов</div>
+                </div>
+            </div>
+            <div class="chat_cart__file-list">
+                <div class="chat_cart__file">
+                    <div class="chat_cart__file__type" data-type-file="pdf">pdf</div>
+                    <div class="chat_cart__file__name">Важный файл.pdf</div>
+                    <div class="chat_cart__file__size">127 KB</div>
+                    <div class="chat_cart__file__tool">
+                        <div class="file__tool-item btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item">Переслать</li>
+                                <li class="chat_cart__active_menu__item">Сохранить как...</li>
+                                <li class="chat_cart__active_menu__item remove">Удалить</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat_cart__file">
+                    <div class="chat_cart__file__type" data-type-file="docx">doc</div>
+                    <div class="chat_cart__file__name">Важный файл.doc</div>
+                    <div class="chat_cart__file__size">127 KB</div>
+                    <div class="chat_cart__file__tool">
+                        <div class="file__tool-item btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item">Переслать</li>
+                                <li class="chat_cart__active_menu__item">Сохранить как...</li>
+                                <li class="chat_cart__active_menu__item remove">Удалить</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat_cart__file">
+                    <div class="chat_cart__file__type" data-type-file="doc">docx</div>
+                    <div class="chat_cart__file__name">Важный файл.docx</div>
+                    <div class="chat_cart__file__size">127 KB</div>
+                    <div class="chat_cart__file__tool">
+                        <div class="file__tool-item btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                            <ul class="chat_cart__active_menu">
+                                <li class="chat_cart__active_menu__item">Переслать</li>
+                                <li class="chat_cart__active_menu__item">Сохранить как...</li>
+                                <li class="chat_cart__active_menu__item remove">Удалить</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-info content-info__element content-info__element-link">
+            <div class="top-box">
+                <button class="btn__not-bg btn__to-back btn__to-back-info"><i class="icon-arrow-left"></i></button>
+                <div class="top-box__name-area">
+                    <h3>Анастасия Павлова</h3>
+                    <div class="top-box__count-element">3 Ссылки</div>
+                </div>
+            </div>
+            <div class="chat_cart__link-list">
+                <div class="chat_cart__link-list__item">
+                    <a href="dls-one.com">dls-one.com</a>
+                    <div class="chat_cart__message-link__title">Индивидуальная экосистема вашей компании.</div>
+                    <div class="chat_cart__message-link__description">На данный момент существует множество готовых решений ПО, решающих локальные задачи. Их минус состоит в том, что они разрабатываются для общей аудитории и...</div>
+                </div>
+
+                <div class="chat_cart__link-list__item">
+                    <a href="dls-one.com">dls-one.com</a>
+                    <div class="chat_cart__message-link__title">Индивидуальная экосистема вашей компании.</div>
+                    <div class="chat_cart__message-link__description">На данный момент существует множество готовых решений ПО, решающих локальные задачи. Их минус состоит в том, что они разрабатываются для общей аудитории и...</div>
+                </div>
+
+                <div class="chat_cart__link-list__item">
+                    <a href="dls-one.com">dls-one.com</a>
+                    <div class="chat_cart__message-link__title">Индивидуальная экосистема вашей компании.</div>
+                    <div class="chat_cart__message-link__description">На данный момент существует множество готовых решений ПО, решающих локальные задачи. Их минус состоит в том, что они разрабатываются для общей аудитории и...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-info content-info__element content-info__element-photo">
+            <div class="top-box">
+                <button class="btn__not-bg btn__to-back btn__to-back-info"><i class="icon-arrow-left"></i></button>
+                <div class="top-box__name-area">
+                    <h3>Анастасия Павлова</h3>
+                    <div class="top-box__count-element">247 фотографий</div>
+                </div>
+            </div>
+            <div class="chat_cart__galery">
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+                <a class="chat_cart__galery-item chat_cart__galery-item__img" href="img/office.jpeg" data-fancybox="add-message__galery" title="Office.jpg">
+                    <img src="img/office.jpeg" alt="office.jpeg">
+                </a>
+            </div>
+        </div>
+
+        <div class="content-info content-info__element content-info__element-video">
+                <div class="top-box">
+                    <button class="btn__not-bg btn__to-back btn__to-back-info"><i class="icon-arrow-left"></i></button>
+                    <div class="top-box__name-area">
+                        <h3>Анастасия Павлова</h3>
+                        <div class="top-box__count-element">4 Видео</div>
+                    </div>
+                </div>
+                <div class="chat_cart__galery">
+                    <a class="chat_cart__galery-item chat_cart__galery-item__video" href="#save-video" data-fancybox="video-save__galery">
+                        <img src="img/office.jpeg" alt="office.jpeg">
+                        <span class="chat_cart__galery-item__video-time"><i class="icon-play-video"></i>00:54</span>
+                        <div class="chat-video-area gallery_video" id="save-video">
+                            <video class="chat-video-tag">
+                                <source src="img/sample-5s.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+                            </video>
+
+                            <div class="chat-video__controls">
+                                <button class="btn__not-bg chat-video__btn-play"><i class="icon-play-video"></i></button>
+
+                                <div class="chat-player__play-time-area">
+                                    <div class="chat-player__play-time">00:00</div>\
+                                    <div class="chat-player__play-time-all">00:00</div>
+                                </div>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__time-range" type="range" value="0" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-volume"><i class="icon-no-sound"></i></button>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__volume-range" value="0" type="range" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-expand"><i class="icon-expand"></i></button>
+                                <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Переслать</li>
+                                        <li class="chat_cart__active_menu__item">Сохранить как...</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </a>
+                    <a class="chat_cart__galery-item chat_cart__galery-item__video" href="#save-video1" data-fancybox="video-save__galery">
+                        <img src="img/office.jpeg" alt="office.jpeg">
+                        <span class="chat_cart__galery-item__video-time"><i class="icon-play-video"></i>00:54</span>
+                        <div class="chat-video-area gallery_video" id="save-video1">
+                            <video class="chat-video-tag">
+                                <source src="img/sample-5s.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+                            </video>
+
+                            <div class="chat-video__controls">
+                                <button class="btn__not-bg chat-video__btn-play"><i class="icon-play-video"></i></button>
+
+                                <div class="chat-player__play-time-area">
+                                    <div class="chat-player__play-time">00:00</div>\
+                                    <div class="chat-player__play-time-all">00:00</div>
+                                </div>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__time-range" type="range" value="0" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-volume"><i class="icon-no-sound"></i></button>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__volume-range" value="0" type="range" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-expand"><i class="icon-expand"></i></button>
+                                <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Переслать</li>
+                                        <li class="chat_cart__active_menu__item">Сохранить как...</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </a>
+                    <a class="chat_cart__galery-item chat_cart__galery-item__video" href="#save-video2" data-fancybox="video-save__galery">
+                        <img src="img/office.jpeg" alt="office.jpeg">
+                        <span class="chat_cart__galery-item__video-time"><i class="icon-play-video"></i>00:54</span>
+                        <div class="chat-video-area gallery_video" id="save-video2">
+                            <video class="chat-video-tag">
+                                <source src="img/sample-5s.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+                            </video>
+
+                            <div class="chat-video__controls">
+                                <button class="btn__not-bg chat-video__btn-play"><i class="icon-play-video"></i></button>
+
+                                <div class="chat-player__play-time-area">
+                                    <div class="chat-player__play-time">00:00</div>\
+                                    <div class="chat-player__play-time-all">00:00</div>
+                                </div>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__time-range" type="range" value="0" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-volume"><i class="icon-no-sound"></i></button>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__volume-range" value="0" type="range" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-expand"><i class="icon-expand"></i></button>
+                                <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Переслать</li>
+                                        <li class="chat_cart__active_menu__item">Сохранить как...</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </a>
+                    <a class="chat_cart__galery-item chat_cart__galery-item__video" href="#save-video3" data-fancybox="video-save__galery">
+                        <img src="img/office.jpeg" alt="office.jpeg">
+                        <span class="chat_cart__galery-item__video-time"><i class="icon-play-video"></i>00:54</span>
+                        <div class="chat-video-area gallery_video" id="save-video3">
+                            <video class="chat-video-tag">
+                                <source src="img/sample-5s.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+                            </video>
+
+                            <div class="chat-video__controls">
+                                <button class="btn__not-bg chat-video__btn-play"><i class="icon-play-video"></i></button>
+
+                                <div class="chat-player__play-time-area">
+                                    <div class="chat-player__play-time">00:00</div>\
+                                    <div class="chat-player__play-time-all">00:00</div>
+                                </div>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__time-range" type="range" value="0" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-volume"><i class="icon-no-sound"></i></button>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__volume-range" value="0" type="range" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-expand"><i class="icon-expand"></i></button>
+                                <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Переслать</li>
+                                        <li class="chat_cart__active_menu__item">Сохранить как...</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </a>
+                    <a class="chat_cart__galery-item chat_cart__galery-item__video" href="#save-video4" data-fancybox="video-save__galery">
+                        <img src="img/office.jpeg" alt="office.jpeg">
+                        <span class="chat_cart__galery-item__video-time"><i class="icon-play-video"></i>00:54</span>
+                        <div class="chat-video-area gallery_video" id="save-video4">
+                            <video class="chat-video-tag">
+                                <source src="img/sample-5s.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+                            </video>
+
+                            <div class="chat-video__controls">
+                                <button class="btn__not-bg chat-video__btn-play"><i class="icon-play-video"></i></button>
+
+                                <div class="chat-player__play-time-area">
+                                    <div class="chat-player__play-time">00:00</div>\
+                                    <div class="chat-player__play-time-all">00:00</div>
+                                </div>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__time-range" type="range" value="0" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-volume"><i class="icon-no-sound"></i></button>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__volume-range" value="0" type="range" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-expand"><i class="icon-expand"></i></button>
+                                <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Переслать</li>
+                                        <li class="chat_cart__active_menu__item">Сохранить как...</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </a>
+                    <a class="chat_cart__galery-item chat_cart__galery-item__video" href="#save-video5" data-fancybox="video-save__galery">
+                        <img src="img/office.jpeg" alt="office.jpeg">
+                        <span class="chat_cart__galery-item__video-time"><i class="icon-play-video"></i>00:54</span>
+                        <div class="chat-video-area gallery_video" id="save-video5">
+                            <video class="chat-video-tag">
+                                <source src="img/sample-5s.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+                            </video>
+
+                            <div class="chat-video__controls">
+                                <button class="btn__not-bg chat-video__btn-play"><i class="icon-play-video"></i></button>
+
+                                <div class="chat-player__play-time-area">
+                                    <div class="chat-player__play-time">00:00</div>\
+                                    <div class="chat-player__play-time-all">00:00</div>
+                                </div>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__time-range" type="range" value="0" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-volume"><i class="icon-no-sound"></i></button>
+                                <div class="chat-range-block">
+                                    <input class="chat-video__volume-range" value="0" type="range" min="0" max="10" step="0">
+                                </div>
+                                <button class="btn__not-bg chat-video__btn-expand"><i class="icon-expand"></i></button>
+                                <div class="btn__not-bg btn-active-menu"><i class="icon-ellipsis-v"></i>
+                                    <ul class="chat_cart__active_menu">
+                                        <li class="chat_cart__active_menu__item">Переслать</li>
+                                        <li class="chat_cart__active_menu__item">Сохранить как...</li>
+                                        <li class="chat_cart__active_menu__item remove">Удалить</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </a>
+                </div>
+            </div>
+    </div>
+    </div>
+</div>
+<script src="jquery-3.6.1.min.js"></script>
+<script src="jquery.fancybox.js"></script>
+<script src="script.js"></script>
+</body>
+
+</html>
